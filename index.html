@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foundry Atlas — Disponibilidade de modelos</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <i class="logo" aria-hidden="true"></i><strong>Foundry <em>Atlas</em></strong>
+  <span class="brand">Microsoft Azure</span>
+  <a id="source" target="_blank" rel="noopener">Microsoft Learn ↗</a>
+  <button id="info" aria-label="Sobre os dados">i</button>
+</header>
+<main>
+  <div class="headline">
+    <h1>Disponibilidade de modelos</h1>
+    <div id="metrics" aria-live="polite"></div>
+  </div>
+  <form>
+    <label class="search"><i></i><input type="search" placeholder="Buscar modelo ou versão…" aria-label="Buscar modelo ou versão" id="search" autocomplete="off"><kbd>/</kbd></label>
+    <select id="mode" aria-label="Tipo de implantação"><option value="">Todas as implantações</option></select>
+    <select id="area" aria-label="Área geográfica"><option value="">Todas as geografias</option></select>
+    <button type="reset" title="Limpar filtros">↺ <span>Limpar</span></button>
+  </form>
+  <section>
+    <div id="map">
+      <div class="scope"><i></i><span id="scope">Visão global</span></div>
+      <div id="tools">
+        <button id="plus" aria-label="Aproximar">+</button>
+        <button id="minus" aria-label="Afastar">−</button>
+        <button id="home" aria-label="Restaurar visão global" title="Restaurar visão global">◎</button>
+      </div>
+      <div id="status" role="status">Carregando globo…</div>
+      <div id="tip" hidden></div>
+      <div class="legend"><i></i>Disponível <i></i>Sem correspondência</div>
+      <small class="hint">Arraste para girar · Clique para explorar</small>
+    </div>
+    <aside>
+      <nav><button id="byRegion">Regiões</button><button id="byModel">Modelos</button></nav>
+      <button id="back" hidden></button>
+      <div class="columns"><span id="column"></span><span id="count"></span></div>
+      <div id="rows"></div>
+    </aside>
+  </section>
+  <footer><span id="date"></span><span>Disponibilidade documentada · Não indica cota em tempo real</span></footer>
+</main>
+<dialog>
+  <button id="close" aria-label="Fechar">×</button>
+  <h2>Sobre os dados</h2>
+  <p>O atlas mostra onde implantar modelos vendidos pelo Azure, não onde cada solicitação será processada. A capacidade e a cota da sua assinatura podem variar.</p>
+  <p>Cada ponto representa uma região aproximada. Um país fica destacado quando ao menos uma região atende aos filtros. As contagens agrupam versões do mesmo modelo. Selecione uma região para consultar as versões.</p>
+  <p>Fonte: Microsoft Learn (CC BY 4.0), dados reorganizados. Limites: Natural Earth (domínio público). Visualização: Three.js.</p>
+</dialog>
+<script type="module" src="app.js"></script>
+</html>
