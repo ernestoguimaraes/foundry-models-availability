@@ -55,9 +55,9 @@ const messages = {
     'checks Microsoft Learn daily at 06:17 UTC and publishes the catalog when it changes. The date shown is the documentation date.',
     'consulta Microsoft Learn a diario a las 06:17 UTC y publica el catálogo si hay cambios. La fecha indicada corresponde a la documentación.'],
   navigation: [
-    'Arraste para girar e clique para explorar. Use ▶ para retomar a rotação após uma interação.',
-    'Drag to rotate and click to explore. Use ▶ to resume rotation after interacting.',
-    'Arrastra para girar y haz clic para explorar. Usa ▶ para reanudar la rotación tras interactuar.'],
+    'Arraste para girar e clique para explorar. A rotação pausa ao selecionar um modelo ou pressionar Ⅱ. Use ▶ para retomar.',
+    'Drag to rotate and click to explore. Select a model or press Ⅱ to pause rotation. Press ▶ to resume.',
+    'Arrastra para girar y haz clic para explorar. Selecciona un modelo o pulsa Ⅱ para pausar la rotación. Pulsa ▶ para reanudarla.'],
   coverage: [
     'O atlas mostra onde implantar modelos vendidos pelo Azure, não onde cada solicitação será processada. A capacidade e a cota da sua assinatura podem variar.',
     'The atlas shows where you can deploy models sold by Azure, not where each request is processed. Capacity and subscription quotas may vary.',

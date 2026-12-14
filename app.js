@@ -166,6 +166,7 @@ async function start() {
     if (showModels) {
       for (const [name, entry] of [...matches].sort(([a], [b]) => a.localeCompare(b))) {
         row(name, [...entry.versions].join(' · '), entry.count, () => {
+          globe?.pause();
           model = name;
           country = selected = null;
           showModels = false;
@@ -181,9 +182,8 @@ async function start() {
     globe?.update(countries, country?.code || selected?.code);
   }
 
-  $('search').oninput = () => { globe?.pause(); model = null; render(); };
-  $('mode').onchange = () => { globe?.pause(); render(); };
-  $('byModel').addEventListener('click', () => globe?.pause());
+  $('search').oninput = () => { model = null; render(); };
+  $('mode').onchange = render;
   $('area').onchange = $('back').onclick = overview;
   $('byRegion').onclick = () => { showModels = false; if (selected) overview(); else render(); };
   $('byModel').onclick = () => { showModels = true; if (model) overview(); else render(); };

@@ -319,7 +319,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   resize.observe(legend);
 
   const spin = container.querySelector('#spin');
-  let rotating, previous;
+  let rotating, previous, hover, lastHit = 0;
   function translate() {
     canvas.setAttribute('aria-label', t('globe'));
     spin.title = t(rotating ? 'pause' : 'resume');
@@ -331,20 +331,26 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
       lon += dt*2;
       previous = now;
       draw(dt);
+      if (hover && now-lastHit >= 150) {
+        hit(hover,false);
+        lastHit = now;
+      }
     }
+    animation = requestAnimationFrame(rotate);
+  }
+  function resumeRotation() {
+    cancelAnimationFrame(animation);
+    if (!rotating) return;
+    previous = performance.now();
     animation = requestAnimationFrame(rotate);
   }
   function setRotation(enabled) {
     if (rotating === enabled) return;
     rotating = enabled;
-    cancelAnimationFrame(animation);
     spin.setAttribute('aria-pressed',enabled);
     translate();
     spin.textContent = enabled ? 'Ⅱ' : '▶';
-    if (enabled) {
-      previous = performance.now();
-      animation = requestAnimationFrame(rotate);
-    }
+    resumeRotation();
   }
   function pause() { setRotation(false); }
   spin.onclick = () => setRotation(!rotating);
@@ -352,8 +358,8 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   setRotation(!reduced.matches);
 
   function focus(a,b,k) {
-    pause();
     cancelAnimationFrame(animation);
+    hover = null;
     tip.hidden = true;
     const from = [lat,lon,zoom];
     const delta = T.MathUtils.euclideanModulo(b-lon+180,360)-180;
@@ -365,12 +371,12 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
       zoom = T.MathUtils.lerp(from[2],k,t);
       draw();
       if (t<1) animation = requestAnimationFrame(frame);
+      else resumeRotation();
     }
     frame(start);
   }
   function changeZoom(factor) {
-    pause();
-    cancelAnimationFrame(animation);
+    resumeRotation();
     zoom = clamp(zoom*factor,.7,5);
     draw();
   }
@@ -404,23 +410,24 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   let drag;
   canvas.onpointerdown = e => {
     if (!e.isPrimary) return;
-    pause();
-    cancelAnimationFrame(animation);
+    hover = null;
+    resumeRotation();
     if (e.isTrusted) canvas.setPointerCapture(e.pointerId);
     tip.hidden = true;
-    drag = {x:e.clientX, y:e.clientY, lat, lon};
+    drag = {x:e.clientX, lastX:e.clientX, y:e.clientY, lat};
   };
   canvas.onpointermove = e => {
     if (!e.isPrimary) return;
     if (!drag) {
+      hover = e;
       hit(e,false);
-      if (!tip.hidden) pause();
       return;
     }
     const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
     if (Math.hypot(dx,dy)>4) drag.moved = true;
     if (!drag.moved) return;
-    lon = drag.lon-dx*75/(radius*zoom);
+    lon -= (e.clientX-drag.lastX)*75/(radius*zoom);
+    drag.lastX = e.clientX;
     lat = clamp(drag.lat+dy*75/(radius*zoom),-90,90);
     draw();
   };
@@ -430,7 +437,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
     drag = null;
   };
   canvas.onpointercancel = () => { drag = null; };
-  canvas.onpointerleave = () => { tip.hidden = true; };
+  canvas.onpointerleave = () => { hover = null; tip.hidden = true; };
   canvas.onwheel = e => {
     e.preventDefault();
     changeZoom(Math.exp(-e.deltaY*.001));
