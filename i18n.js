@@ -59,9 +59,9 @@ const messages = {
     'Drag to rotate and click to explore. Select a model or press Ⅱ to pause rotation. Press ▶ to resume.',
     'Arrastra para girar y haz clic para explorar. Selecciona un modelo o pulsa Ⅱ para pausar la rotación. Pulsa ▶ para reanudarla.'],
   coverage: [
-    'O atlas mostra onde implantar modelos vendidos pelo Azure, não onde cada solicitação será processada. A capacidade e a cota da sua assinatura podem variar.',
-    'The atlas shows where you can deploy models sold by Azure, not where each request is processed. Capacity and subscription quotas may vary.',
-    'El atlas muestra dónde implementar los modelos vendidos por Azure, no dónde se procesará cada solicitud. La capacidad y la cuota de tu suscripción pueden variar.'],
+    'O mapa mostra regiões de implantação de modelos vendidos pelo Azure e do Claude da Anthropic, não o local de processamento. O Claude exige uma assinatura paga elegível e uma conta de cobrança em um país ou região atendido pela Anthropic. A capacidade e as cotas podem variar.',
+    'The map shows deployment regions for models sold by Azure and Anthropic Claude, not processing locations. Claude requires an eligible paid subscription and a billing account in a country or region supported by Anthropic. Capacity and quotas may vary.',
+    'El mapa muestra las regiones de implementación de modelos vendidos por Azure y de Claude de Anthropic, no el lugar de procesamiento. Claude requiere una suscripción de pago apta y una cuenta de facturación en un país o región admitido por Anthropic. La capacidad y las cuotas pueden variar.'],
   markers: [
     'Cada ponto representa uma região aproximada. Um país fica destacado quando ao menos uma região atende aos filtros. As contagens agrupam versões do mesmo modelo. Selecione uma região para consultar as versões.',
     'Each dot marks an approximate region location. Countries are highlighted when at least one region matches the filters. Counts group versions of the same model. Select a region to see versions.',

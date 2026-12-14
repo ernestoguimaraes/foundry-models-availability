@@ -14,7 +14,7 @@ function translate() {
   document.querySelector('h1').textContent = t('title');
   document.querySelector('h2').textContent = t('info');
   document.querySelector('#reset span').textContent = t('clear');
-  document.querySelector('footer span:last-child').textContent = t('disclaimer');
+  $('disclaimer').textContent = t('disclaimer');
   for (const key of ['language','info','close','search','mode','area','reset','spin','plus','minus','home']) {
     $(key).setAttribute('aria-label',t(key));
   }
@@ -41,16 +41,20 @@ language.onchange = () => {
 translate();
 
 async function load(file) {
-  const result = await fetch(`./${file}.json`);
+  const result = file === 'models'
+    ? await fetch('./models.json?schema=2', {cache:'no-cache'})
+    : await fetch(`./${file}.json`);
   if (!result.ok) throw Error(`${file}: ${result.status}`);
   return result.json();
 }
 
 async function start() {
-  const [{catalog, date, source}, locations, world] = await Promise.all(
+  const [{catalog, date, source, claudeDate, claudeSource}, locations, world] = await Promise.all(
     ['models', 'regions', 'world'].map(load)
   );
   $('source').href = source;
+  $('azureDate').href = source;
+  $('claudeDate').href = claudeSource;
   for (const key of Object.keys(catalog)) $('mode').add(new Option(key, key));
   const legend = document.querySelector('.legend');
   for (const [name, {tone}] of Object.entries({...areas, unmatched: {tone:'#7389a0'}})) {
@@ -66,8 +70,11 @@ async function start() {
   let selected, country, model, showModels = false, globe;
 
   function translateCatalog() {
-    const formatted = new Date(date).toLocaleDateString(language.value,{timeZone:'UTC',dateStyle:'medium'});
-    $('date').textContent = `Microsoft Learn · ${t('updated')} ${formatted}`;
+    const format = value => new Date(value).toLocaleDateString(language.value,{timeZone:'UTC',dateStyle:'medium'});
+    for (const [id, label, value] of [['azureDate','Azure',date],['claudeDate','Claude',claudeDate]]) {
+      $(id).textContent = `${label}: ${format(value)} ↗`;
+      $(id).title = `Microsoft Learn · ${t('updated')} ${format(value)}`;
+    }
     for (const option of $('area').options) if (option.value) option.text = t(option.value);
     for (const item of legend.children) item.lastChild.textContent = t(item.dataset.key);
     for (const region of regions) region.country = countryName(region.code);
@@ -133,8 +140,9 @@ async function start() {
         if ($('mode').value && mode !== $('mode').value) continue;
         for (const [name, versions] of Object.entries(entries)) {
           if (model && name !== model) continue;
+          const searchable = name.startsWith('claude-') ? `Anthropic ${name}` : name;
           for (const [version, ids] of Object.entries(versions)) {
-            if (!ids.includes(region.id) || !normalize(`${name} ${version}`).includes(query)) continue;
+            if (!ids.includes(region.id) || !normalize(`${searchable} ${version}`).includes(query)) continue;
             if (!region.models.has(name)) region.models.set(name, new Set());
             region.models.get(name).add(version);
           }
@@ -148,6 +156,9 @@ async function start() {
       }
     }
     const active = regions.filter(r => r.models.size);
+    const claudeSearch = /^(claude|anthropic)/.test(query) || model?.startsWith('claude-');
+    const onlyClaude = matches.size && [...matches.keys()].every(name => name.startsWith('claude-'));
+    $('source').href = claudeSearch || onlyClaude ? claudeSource : source;
     const countries = new Set(active.map(r => r.code));
     $('metrics').innerHTML = `<b>${matches.size}</b> ${t(matches.size === 1 ? 'model' : 'models')}
       <b>${active.length}</b> ${t(active.length === 1 ? 'region' : 'regions')}
