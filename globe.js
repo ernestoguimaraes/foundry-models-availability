@@ -1,4 +1,5 @@
 import * as T from './vendor/build/three.module.min.js';
+import { countryName, t } from './i18n.js';
 
 const rad = Math.PI / 180;
 const clamp = T.MathUtils.clamp;
@@ -57,7 +58,6 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   const renderer = new T.WebGLRenderer({antialias: true, alpha: true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const canvas = renderer.domElement;
-  canvas.setAttribute('aria-label', 'Globo de regiões Azure. Use a lista para navegar pelo teclado.');
   container.append(canvas);
   const tip = container.querySelector('#tip');
   const scene = new T.Scene();
@@ -195,16 +195,24 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
     }
     renderer.render(scene,camera);
   }
-  new ResizeObserver(() => {
+  const legend = container.querySelector('.legend');
+  const resize = new ResizeObserver(() => {
     width = container.clientWidth;
-    height = container.clientHeight - container.querySelector('.legend').offsetHeight;
+    height = container.clientHeight - legend.offsetHeight;
     radius = Math.min(width*.46,height*.445);
     renderer.setSize(width,height);
     draw();
-  }).observe(container);
+  });
+  resize.observe(container);
+  resize.observe(legend);
 
   const spin = container.querySelector('#spin');
   let rotating, previous;
+  function translate() {
+    canvas.setAttribute('aria-label', t('globe'));
+    spin.title = t(rotating ? 'pause' : 'resume');
+    tip.hidden = true;
+  }
   function rotate(now) {
     if (width && now-previous >= 1000/30) {
       lon += Math.min(now-previous,100)*.002;
@@ -218,7 +226,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
     rotating = enabled;
     cancelAnimationFrame(animation);
     spin.setAttribute('aria-pressed',enabled);
-    spin.title = enabled ? 'Pausar rotação' : 'Retomar rotação';
+    translate();
     spin.textContent = enabled ? 'Ⅱ' : '▶';
     if (enabled) {
       previous = performance.now();
@@ -266,7 +274,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
     }
     if (nearest) {
       if (click) return onRegion(nearest);
-      tip.textContent = `${nearest.name} · ${nearest.models.size} modelo(s)`;
+      tip.textContent = `${nearest.name} · ${nearest.models.size} ${t(nearest.models.size === 1 ? 'model' : 'models')}`;
     } else {
       ray.setFromCamera({x:x*2/width-1,y:1-y*2/height},camera);
       const uv = ray.intersectObject(earth)[0]?.uv;
@@ -274,7 +282,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
       const country = paths.find(p => ctx.isPointInPath(p.path,uv.x*4096,(1-uv.y)*2048,'evenodd'));
       if (!country) return;
       if (click) return onCountry(country.code,country.name,uv.y*180-90,uv.x*360-180);
-      tip.textContent = country.name;
+      tip.textContent = countryName(country.code,country.name);
     }
     tip.hidden = false;
     tip.style.left = `${Math.max(0,Math.min(width-tip.offsetWidth-6,x+14))}px`;
@@ -314,7 +322,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
     e.preventDefault();
     changeZoom(Math.exp(-e.deltaY*.001));
   };
-  return {focus, pause, zoom:changeZoom, update(countries,selection) {
+  return {focus, pause, translate, zoom:changeZoom, update(countries,selection) {
     paint(countries,selection);
     if (width) draw();
   }};

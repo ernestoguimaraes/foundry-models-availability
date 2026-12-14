@@ -8,7 +8,11 @@
   <i class="logo" aria-hidden="true"></i><strong>Foundry <em>Atlas</em></strong>
   <span class="brand">Microsoft Azure</span>
   <a id="source" target="_blank" rel="noopener">Microsoft Learn ↗</a>
-  <button id="refresh" disabled title="Buscar o catálogo mais recente do GitHub" aria-label="Atualizar dados">⟳ <span>Atualizar dados</span></button>
+  <select id="language" aria-label="Idioma">
+    <option value="pt-BR" lang="pt-BR" aria-label="Português">PT</option>
+    <option value="en-US" lang="en" aria-label="English">EN</option>
+    <option value="es-ES" lang="es" aria-label="Español">ES</option>
+  </select>
   <button id="info" aria-label="Sobre os dados">i</button>
 </header>
 <main>
@@ -20,7 +24,7 @@
     <label class="search"><i></i><input type="search" placeholder="Buscar modelo ou versão…" aria-label="Buscar modelo ou versão" id="search" autocomplete="off"><kbd>/</kbd></label>
     <select id="mode" aria-label="Tipo de implantação"><option value="">Todas as implantações</option></select>
     <select id="area" aria-label="Área geográfica"><option value="">Todas as geografias</option></select>
-    <button type="reset" title="Limpar filtros">↺ <span>Limpar</span></button>
+    <button id="reset" type="reset" title="Limpar filtros">↺ <span>Limpar</span></button>
   </form>
   <section>
     <div id="map">
@@ -42,17 +46,16 @@
       <div id="rows"></div>
     </aside>
   </section>
-  <footer><span id="date"></span><span id="feedback" role="status">Disponibilidade documentada · Não indica cota em tempo real</span></footer>
+  <footer><span id="date"></span><span>Disponibilidade documentada · Não indica cota em tempo real</span></footer>
 </main>
 <dialog>
   <button id="close" aria-label="Fechar">×</button>
   <h2>Sobre os dados</h2>
-  <p>O GitHub Actions consulta o Microsoft Learn diariamente às 03h17 (Brasília). “Atualizar dados” busca a última coleta publicada, sem limpar os filtros. A data exibida é a da documentação.</p>
-  <p>Com acesso de escrita, use <a href="https://github.com/ernestoguimaraes/foundry-models-availability/actions/workflows/catalog.yml" target="_blank" rel="noopener">Run workflow no GitHub ↗</a> para iniciar uma coleta agora. Depois, clique em “Atualizar dados”.</p>
-  <p>Arraste para girar e clique para explorar. Use ▶ para retomar a rotação após uma interação.</p>
-  <p>O atlas mostra onde implantar modelos vendidos pelo Azure, não onde cada solicitação será processada. A capacidade e a cota da sua assinatura podem variar.</p>
-  <p>Cada ponto representa uma região aproximada. Um país fica destacado quando ao menos uma região atende aos filtros. As contagens agrupam versões do mesmo modelo. Selecione uma região para consultar as versões.</p>
-  <p>Fonte: Microsoft Learn (CC BY 4.0), dados reorganizados. Limites: Natural Earth (domínio público). Visualização: Three.js.</p>
+  <p><a href="https://github.com/ernestoguimaraes/foundry-models-availability/actions/workflows/catalog.yml" target="_blank" rel="noopener">GitHub Actions ↗</a> <span id="schedule"></span></p>
+  <p id="navigation"></p>
+  <p id="coverage"></p>
+  <p id="markers"></p>
+  <p id="credits"></p>
 </dialog>
 <script type="module" src="app.js"></script>
 </html>

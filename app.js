@@ -1,12 +1,44 @@
 import { areas, createGlobe } from './globe.js';
+import { countryName, setLanguage, t } from './i18n.js';
 
 const $ = id => document.getElementById(id);
 const dialog = document.querySelector('dialog');
 $('info').onclick = () => dialog.showModal();
 $('close').onclick = () => dialog.close();
-const latest = 'https://raw.githubusercontent.com/ernestoguimaraes/foundry-models-availability/main/models.json';
-const names = new Intl.DisplayNames('pt-BR', {type: 'region'});
 const normalize = text => text.toLowerCase().replace(/[\s._-]/g, '');
+let status = 'loading';
+
+function translate() {
+  setLanguage($('language').value);
+  document.title = `Foundry Atlas — ${t('title')}`;
+  document.querySelector('h1').textContent = t('title');
+  document.querySelector('h2').textContent = t('info');
+  document.querySelector('#reset span').textContent = t('clear');
+  document.querySelector('footer span:last-child').textContent = t('disclaimer');
+  for (const key of ['language','info','close','search','mode','area','reset','spin','plus','minus','home']) {
+    $(key).setAttribute('aria-label',t(key));
+  }
+  for (const key of ['reset','home','plus','minus']) $(key).title = t(key);
+  for (const key of ['byRegion','byModel','schedule','navigation','coverage','markers','credits']) {
+    $(key).textContent = t(key);
+  }
+  $('search').placeholder = `${t('search')}…`;
+  $('mode').options[0].text = t('allModes');
+  $('area').options[0].text = t('allAreas');
+  $('scope').textContent = t('overview');
+  $('status').textContent = status ? t(status) : '';
+}
+
+const language = $('language');
+const saved = new URL(location.href).searchParams.get('lang');
+if ([...language.options].some(option => option.value === saved)) language.value = saved;
+language.onchange = () => {
+  const url = new URL(location.href);
+  url.searchParams.set('lang',language.value);
+  history.replaceState(null,'',url);
+  translate();
+};
+translate();
 
 async function load(file) {
   const result = await fetch(`./${file}.json`);
@@ -15,56 +47,33 @@ async function load(file) {
 }
 
 async function start() {
-  const [snapshot, locations, world] = await Promise.all(
+  const [{catalog, date, source}, locations, world] = await Promise.all(
     ['models', 'regions', 'world'].map(load)
   );
-  let catalog;
-  $('source').href = snapshot.source;
-  function applyCatalog(data) {
-    const mode = $('mode').value;
-    catalog = data.catalog;
-    $('date').textContent = `Microsoft Learn · Fonte atualizada em ${data.date.split('-').reverse().join('/')}`;
-    $('mode').length = 1;
-    for (const key of Object.keys(catalog)) $('mode').add(new Option(key, key));
-    if (Object.hasOwn(catalog,mode)) $('mode').value = mode;
-  }
-  applyCatalog(snapshot);
+  $('source').href = source;
+  for (const key of Object.keys(catalog)) $('mode').add(new Option(key, key));
   const legend = document.querySelector('.legend');
-  for (const [name, {tone}] of Object.entries({...areas, 'Sem correspondência': {tone:'#7389a0'}})) {
+  for (const [name, {tone}] of Object.entries({...areas, unmatched: {tone:'#7389a0'}})) {
     const item = document.createElement('span');
     item.style.setProperty('--tone',tone);
-    item.append(document.createElement('i'),name);
+    item.dataset.key = name;
+    item.append(document.createElement('i'),t(name));
     legend.append(item);
   }
   for (const area in areas) $('area').add(new Option(area, area));
   const regions = Object.entries(locations).map(([id, [name, code, area, lat, lon]]) =>
-    ({id, name, code, area, lat, lon, country: names.of(code)}));
+    ({id, name, code, area, lat, lon}));
   let selected, country, model, showModels = false, globe;
-  $('refresh').disabled = false;
-  $('refresh').onclick = async () => {
-    $('refresh').disabled = true;
-    $('feedback').textContent = 'Consultando a última coleta…';
-    try {
-      const response = await fetch(latest,{cache:'no-store',signal:AbortSignal.timeout(15000)});
-      if (!response.ok) throw Error(`HTTP ${response.status}`);
-      const data = await response.json();
-      if (data.source !== snapshot.source || !/^\d{4}-\d{2}-\d{2}$/.test(data.date) ||
-          !data.catalog || !Object.keys(data.catalog).length ||
-          !Object.values(data.catalog).every(entries => Object.values(entries).every(versions =>
-            Object.values(versions).every(ids => Array.isArray(ids) && ids.every(id => Object.hasOwn(locations,id)))))) {
-        throw Error('Catálogo incompatível');
-      }
-      const changed = JSON.stringify(data.catalog) !== JSON.stringify(catalog);
-      applyCatalog(data);
-      render();
-      $('feedback').textContent = changed ? 'Catálogo atualizado.' : 'Catálogo já atualizado.';
-    } catch (error) {
-      console.error(error);
-      $('feedback').textContent = 'Não foi possível atualizar. Catálogo anterior mantido.';
-    } finally {
-      $('refresh').disabled = false;
-    }
-  };
+
+  function translateCatalog() {
+    const formatted = new Date(date).toLocaleDateString(language.value,{timeZone:'UTC',dateStyle:'medium'});
+    $('date').textContent = `Microsoft Learn · ${t('updated')} ${formatted}`;
+    for (const option of $('area').options) if (option.value) option.text = t(option.value);
+    for (const item of legend.children) item.lastChild.textContent = t(item.dataset.key);
+    for (const region of regions) region.country = countryName(region.code);
+    globe?.translate();
+    render();
+  }
 
   function chooseRegion(region) {
     selected = region;
@@ -140,17 +149,18 @@ async function start() {
     }
     const active = regions.filter(r => r.models.size);
     const countries = new Set(active.map(r => r.code));
-    $('metrics').innerHTML = `<b>${matches.size}</b> ${matches.size === 1 ? 'modelo' : 'modelos'}
-      <b>${active.length}</b> ${active.length === 1 ? 'região' : 'regiões'}
-      <b>${countries.size}</b> ${countries.size === 1 ? 'país' : 'países'}`;
-    $('scope').textContent = selected?.name || country?.name || area || 'Visão global';
+    $('metrics').innerHTML = `<b>${matches.size}</b> ${t(matches.size === 1 ? 'model' : 'models')}
+      <b>${active.length}</b> ${t(active.length === 1 ? 'region' : 'regions')}
+      <b>${countries.size}</b> ${t(countries.size === 1 ? 'country' : 'countries')}`;
+    const place = country && countryName(country.code,country.name);
+    $('scope').textContent = selected?.name || place || t(area || 'overview');
     $('byRegion').setAttribute('aria-pressed', !showModels);
     $('byModel').setAttribute('aria-pressed', showModels);
-    $('column').textContent = showModels ? 'Modelo / versão' : 'Região Azure';
-    $('count').textContent = showModels ? 'Regiões' : 'Modelos';
-    const selection = selected?.name || country?.name || model;
+    $('column').textContent = t(showModels ? 'version' : 'azureRegion');
+    $('count').textContent = t(showModels ? 'byRegion' : 'byModel');
+    const selection = selected?.name || place || model;
     $('back').hidden = !selection;
-    $('back').textContent = `← ${selection} · Voltar`;
+    $('back').textContent = `← ${selection} · ${t('back')}`;
     $('rows').replaceChildren();
     $('rows').scrollTop = 0;
     if (showModels) {
@@ -167,7 +177,7 @@ async function start() {
       active.sort((a,b) => b.models.size - a.models.size || a.name.localeCompare(b.name));
       for (const r of active) row(r.name, r.country, r.models.size, () => chooseRegion(r), r);
     }
-    if (!active.length) $('rows').innerHTML = '<p>Nenhuma região encontrada. Altere os filtros ou limpe a seleção.</p>';
+    if (!active.length) $('rows').innerHTML = `<p>${t('empty')}</p>`;
     globe?.update(countries, country?.code || selected?.code);
   }
 
@@ -188,22 +198,26 @@ async function start() {
       $('search').focus();
     }
   };
-  render();
+  language.addEventListener('change',translateCatalog);
+  translateCatalog();
   try {
     globe = createGlobe($('map'), world, regions, chooseRegion, chooseCountry);
     $('plus').onclick = () => globe.zoom(1.25);
     $('minus').onclick = () => globe.zoom(.8);
     $('home').onclick = () => { $('area').value = ''; overview(); };
+    status = '';
     $('status').textContent = '';
     render();
   } catch (error) {
     console.error(error);
     $('tools').hidden = true;
-    $('status').textContent = 'Globo indisponível. Ative o WebGL 2 ou consulte a lista.';
+    status = 'unavailable';
+    $('status').textContent = t(status);
   }
 }
 
 start().catch(error => {
   console.error(error);
-  $('status').textContent = 'Erro ao carregar o catálogo. Recarregue a página.';
+  status = 'error';
+  $('status').textContent = t(status);
 });

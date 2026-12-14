@@ -40,7 +40,7 @@ jobs:
         if: steps.catalog.outputs.changed == 'true'
         run: |
           mkdir site
-          cp -r index.html style.css app.js globe.js models.json regions.json world.json vendor site/
+          cp -r index.html style.css app.js globe.js i18n.js models.json regions.json world.json vendor site/
       - uses: actions/upload-pages-artifact@v3
         if: steps.catalog.outputs.changed == 'true'
         with:
