@@ -72,6 +72,13 @@ nav [aria-pressed=true]{color:var(--accent);border-color:currentColor;background
 footer{font-size:12px;padding:15px 0;gap:8px;flex-wrap:wrap}
 dialog{max-width:min(440px,95vw);padding:24px;line-height:1.6}
 dialog::backdrop{background:#030812b0}
+#sources{display:block;border-block:1px solid var(--line);padding:14px 0}
+#sources[hidden]{display:none}
+#sources h3{margin:0;font-size:15px}
+#sources a,#sources small{display:block}
+#sources a{margin-top:10px;line-height:1.4}
+#sources a:hover{text-decoration:underline}
+#sources small{margin-top:3px}
 #close{float:right;font-size:22px}
 @media(max-width:590px){header{padding-inline:10px}strong{font-size:17px}header .logo{scale:.8}}
 @media(min-width:761px) and (max-width:960px){

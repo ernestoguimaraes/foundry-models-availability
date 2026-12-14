@@ -1,5 +1,5 @@
 import * as T from './vendor/build/three.module.min.js';
-import { countryName, t } from './i18n.js';
+import { countryName, t } from './i18n.js?v=sources';
 
 const rad = Math.PI / 180;
 const clamp = T.MathUtils.clamp;

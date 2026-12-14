@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foundry Atlas — Disponibilidade de modelos</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=sources">
 <header>
   <i class="logo" aria-hidden="true"></i><strong>Foundry <em>Atlas</em></strong>
   <span class="brand">Microsoft Azure</span>
@@ -51,11 +51,16 @@
 <dialog>
   <button id="close" aria-label="Fechar">×</button>
   <h2>Sobre os dados</h2>
+  <div id="sources" hidden>
+    <h3 id="sourcesTitle"></h3>
+    <a id="azureSource" target="_blank" rel="noopener"></a>
+    <a id="partnerSource" target="_blank" rel="noopener"></a>
+  </div>
   <p><a href="https://github.com/ernestoguimaraes/foundry-models-availability/actions/workflows/catalog.yml" target="_blank" rel="noopener">GitHub Actions ↗</a> <span id="schedule"></span></p>
   <p id="navigation"></p>
   <p id="coverage"></p>
   <p id="markers"></p>
   <p id="credits"></p>
 </dialog>
-<script type="module" src="app.js?schema=2"></script>
+<script type="module" src="app.js?v=sources"></script>
 </html>

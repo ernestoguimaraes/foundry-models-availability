@@ -1,5 +1,5 @@
-import { areas, createGlobe } from './globe.js';
-import { countryName, setLanguage, t } from './i18n.js';
+import { areas, createGlobe } from './globe.js?v=sources';
+import { countryName, setLanguage, t } from './i18n.js?v=sources';
 
 const $ = id => document.getElementById(id);
 const dialog = document.querySelector('dialog');
@@ -19,7 +19,7 @@ function translate() {
     $(key).setAttribute('aria-label',t(key));
   }
   for (const key of ['reset','home','plus','minus']) $(key).title = t(key);
-  for (const key of ['byRegion','byModel','schedule','navigation','coverage','markers','credits']) {
+  for (const key of ['byRegion','byModel','sourcesTitle','schedule','navigation','coverage','markers','credits']) {
     $(key).textContent = t(key);
   }
   $('search').placeholder = `${t('search')}…`;
@@ -53,8 +53,6 @@ async function start() {
     ['models', 'regions', 'world'].map(load)
   );
   $('source').href = source;
-  $('azureDate').href = source;
-  $('claudeDate').href = claudeSource;
   for (const key of Object.keys(catalog)) $('mode').add(new Option(key, key));
   const legend = document.querySelector('.legend');
   for (const [name, {tone}] of Object.entries({...areas, unmatched: {tone:'#7389a0'}})) {
@@ -71,10 +69,19 @@ async function start() {
 
   function translateCatalog() {
     const format = value => new Date(value).toLocaleDateString(language.value,{timeZone:'UTC',dateStyle:'medium'});
-    for (const [id, label, value] of [['azureDate','Azure',date],['claudeDate','Claude',claudeDate]]) {
+    for (const [id, link, label, value, url] of [
+      ['azureDate','azureSource','Azure',date,source],
+      ['claudeDate','partnerSource','Claude',claudeDate,claudeSource]
+    ]) {
+      const updated = `${t('updated')} ${format(value)}`;
+      $(id).href = $(link).href = url;
       $(id).textContent = `${label}: ${format(value)} ↗`;
-      $(id).title = `Microsoft Learn · ${t('updated')} ${format(value)}`;
+      $(id).title = `Microsoft Learn · ${updated}`;
+      const stamp = document.createElement('small');
+      stamp.textContent = updated;
+      $(link).replaceChildren(`${t(link)} ↗`,stamp);
     }
+    $('sources').hidden = false;
     for (const option of $('area').options) if (option.value) option.text = t(option.value);
     for (const item of legend.children) item.lastChild.textContent = t(item.dataset.key);
     for (const region of regions) region.country = countryName(region.code);
