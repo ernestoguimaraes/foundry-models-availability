@@ -4,9 +4,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foundry Atlas — Disponibilidade de modelos</title>
 <link rel="stylesheet" href="style.css?v=sources">
+<link rel="stylesheet" href="costs.css">
 <header>
   <i class="logo" aria-hidden="true"></i><strong>Foundry <em>Atlas</em></strong>
   <span class="brand">Microsoft Azure</span>
+  <nav id="views">
+    <button id="availability" aria-controls="atlas" aria-pressed="true">Disponibilidade</button>
+    <button id="pricing" aria-controls="costs" aria-pressed="false">Custos</button>
+  </nav>
   <a id="source" target="_blank" rel="noopener">Microsoft Learn ↗</a>
   <select id="language" aria-label="Idioma">
     <option value="pt-BR" lang="pt-BR" aria-label="Português">PT</option>
@@ -15,7 +20,7 @@
   </select>
   <button id="info" aria-label="Sobre os dados">i</button>
 </header>
-<main>
+<main id="atlas">
   <div class="headline">
     <h1>Disponibilidade de modelos</h1>
     <div id="metrics" aria-live="polite"></div>
@@ -48,6 +53,33 @@
   </section>
   <footer><span id="date"><a id="azureDate" target="_blank" rel="noopener"></a> · <a id="claudeDate" target="_blank" rel="noopener"></a></span><span id="disclaimer">Disponibilidade documentada · Não indica cota em tempo real</span></footer>
 </main>
+<main id="costs" hidden>
+  <div class="headline">
+    <h1 id="costTitle"></h1>
+    <span id="basis">Global Standard · East US 2 · USD</span>
+  </div>
+  <div class="parameters">
+    <label><span id="inputLabel"></span><input id="inputTokens" type="number" inputmode="numeric" min="0" max="9007199254740991" step="1" required value="1000000"></label>
+    <label><span id="outputLabel"></span><input id="outputTokens" type="number" inputmode="numeric" min="0" max="9007199254740991" step="1" required value="250000"></label>
+    <label><span id="findModel"></span><input type="search" id="priceSearch" autocomplete="off" placeholder="gpt-4.1"></label>
+    <select id="pickModel" disabled></select>
+  </div>
+  <p id="costMessage" role="alert"></p>
+  <section>
+    <div id="plot">
+      <div class="chartHead"><b id="chartTitle"></b><span id="inKey"></span><span id="outKey"></span></div>
+      <div id="bars"></div>
+    </div>
+    <aside id="comparison">
+      <div class="chartHead"><b id="compareTitle"></b><span id="slots"></span></div>
+      <div id="details" aria-live="polite"></div>
+    </aside>
+  </section>
+  <footer>
+    <a id="priceQuery" target="_blank" rel="noopener"></a>
+    <span id="estimateNote"></span>
+  </footer>
+</main>
 <dialog>
   <button id="close" aria-label="Fechar">×</button>
   <h2>Sobre os dados</h2>
@@ -55,13 +87,15 @@
     <h3 id="sourcesTitle"></h3>
     <a id="azureSource" target="_blank" rel="noopener"></a>
     <a id="partnerSource" target="_blank" rel="noopener"></a>
+    <a id="retailDocs" href="https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices" target="_blank" rel="noopener">Azure Retail Prices REST API ↗<small id="priceStamp"></small></a>
   </div>
   <p><a href="https://github.com/ernestoguimaraes/foundry-models-availability/actions/workflows/catalog.yml" target="_blank" rel="noopener">GitHub Actions ↗</a> <span id="schedule"></span></p>
   <p id="navigation"></p>
   <p id="coverage"></p>
+  <p id="priceInfo"></p>
   <p id="markers"></p>
   <p id="cities"></p>
   <p id="credits"></p>
 </dialog>
-<script type="module" src="app.js?v=cities"></script>
+<script type="module" src="app.js?v=pricing"></script>
 </html>

@@ -1,0 +1,809 @@
+{
+  "source": "https://prices.azure.com/api/retail/prices?%24filter=serviceName+eq+%27Foundry+Models%27+and+armRegionName+eq+%27eastus2%27+and+priceType+eq+%27Consumption%27",
+  "date": "2026-12-14",
+  "currency": "USD",
+  "perTokens": 1000000,
+  "region": "eastus2",
+  "mode": "Global Standard",
+  "rates": {
+    "Cohere-command-a-plus-05-2026": {
+      "product": "Cohere Models",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 0.8,
+        "meter": "Command A Plus Inp Glbl 1M Tokens",
+        "since": "2026-07-01",
+        "id": "2fe4ee35-9b06-5088-b3a5-5f6e3e024a27"
+      },
+      "output": {
+        "usd": 3.2,
+        "meter": "Command A Plus Outp Glbl 1M Tokens",
+        "since": "2026-07-01",
+        "id": "b1725e3d-6cda-5306-b6dd-3d97d0b9ef5d"
+      }
+    },
+    "DeepSeek-V3.2": {
+      "product": "Azure Deepseek Models",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 1.68,
+        "meter": "V3.2 Outp glbl Tokens",
+        "since": "2026-05-01",
+        "id": "742e33ca-7a80-5f7e-b801-201b6ba0eabc"
+      },
+      "input": {
+        "usd": 0.58,
+        "meter": "V3.2 Inp glbl Tokens",
+        "since": "2026-05-01",
+        "id": "b43f504d-476c-55a0-9ce5-21feab88b9a5"
+      }
+    },
+    "DeepSeek-V3.2-Speciale": {
+      "product": "Azure Deepseek Models",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 1.68,
+        "meter": "V3.2 SP Outp glbl Tokens",
+        "since": "2026-05-01",
+        "id": "ce97bbf0-8652-5795-aef0-6b6bce5361ec"
+      },
+      "input": {
+        "usd": 0.58,
+        "meter": "V3.2 SP Inp glbl Tokens",
+        "since": "2026-05-01",
+        "id": "d90ff7be-861e-5a3d-b8e4-ca4096b34ce1"
+      }
+    },
+    "DeepSeek-V4-Flash": {
+      "product": "Azure Deepseek Models",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 0.51,
+        "meter": "V4 Flash Outp glbl Tokens",
+        "since": "2026-08-01",
+        "id": "7a743393-d8eb-54ab-a193-a08069e29512"
+      },
+      "input": {
+        "usd": 0.19,
+        "meter": "V4 Flash Inp glbl Tokens",
+        "since": "2026-08-01",
+        "id": "f3999386-799b-591a-92e3-e0a61c8dc5d6"
+      }
+    },
+    "DeepSeek-V4-Flash-0731": {
+      "product": "Azure Deepseek Models",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 0.44,
+        "meter": "V4 Flash 0731 Inp glbl Tokens",
+        "since": "2026-08-01",
+        "id": "6501c8ec-9402-52f3-80c0-3ae76a75863e"
+      },
+      "output": {
+        "usd": 1.32,
+        "meter": "V4 Flash 0731 Outp glbl Tokens",
+        "since": "2026-08-01",
+        "id": "abcde114-a47e-5743-8786-7778efbedf97"
+      }
+    },
+    "DeepSeek-V4-Pro": {
+      "product": "Azure Deepseek Models",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 3.48,
+        "meter": "V4 Pro Outp glbl Tokens",
+        "since": "2026-08-01",
+        "id": "5a66215b-10ee-5065-9c92-12a31c0b3e52"
+      },
+      "input": {
+        "usd": 1.74,
+        "meter": "V4 Pro Inp glbl Tokens",
+        "since": "2026-08-01",
+        "id": "953a1f53-3370-5e43-acb6-787a5f51c7dd"
+      }
+    },
+    "Kimi-K2.7-Code": {
+      "product": "Azure Kimi",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 4.0,
+        "meter": "K2.7 Code Outp glbl Tokens",
+        "since": "2026-07-01",
+        "id": "444c4240-febc-54c0-9e71-f8575172c9da"
+      },
+      "input": {
+        "usd": 0.95,
+        "meter": "K2.7 Code Inp glbl Tokens",
+        "since": "2026-07-01",
+        "id": "ac1af938-8617-5644-9aee-285bd73d6f52"
+      }
+    },
+    "Llama-3.3-70B-Instruct": {
+      "product": "Azure Llama Models",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 0.71,
+        "meter": "Llama 3.3 70B Outp glbl Tokens",
+        "since": "2026-01-01",
+        "id": "22f6cedd-05aa-5b48-ac0f-0a9d29a68c3e"
+      },
+      "input": {
+        "usd": 0.71,
+        "meter": "Llama 3.3 70B Inp glbl Tokens",
+        "since": "2026-01-01",
+        "id": "9edd42b5-b56b-57f8-aaec-d84f2fcf1536"
+      }
+    },
+    "Llama-4-Maverick-17B-128E-Instruct-FP8": {
+      "product": "Azure Llama Models",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 0.25,
+        "meter": "Llama 4 Maverick 17B Inp glbl Tokens",
+        "since": "2025-06-01",
+        "id": "553e4ac4-3388-5b24-94f2-5c2eb3b05de4"
+      },
+      "output": {
+        "usd": 1.0,
+        "meter": "Llama 4 Maverick 17B Outp glbl Tokens",
+        "since": "2025-06-01",
+        "id": "b3214ca3-1f41-51b8-a0ec-a15d6c586187"
+      }
+    },
+    "MAI-Thinking-1": {
+      "product": "MAI Models",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 8.0,
+        "meter": "MAI-Thinking-1 Opt glbl 1M Tokens",
+        "since": "2026-08-01",
+        "id": "bc38bb76-abd6-5967-b4d0-2d37c07391fa"
+      },
+      "input": {
+        "usd": 2.0,
+        "meter": "MAI-Thinking-1 Inp glbl 1M Tokens",
+        "since": "2026-08-01",
+        "id": "be3b8462-7284-5f81-9aea-056c83e5d6d9"
+      }
+    },
+    "Mistral-Large-3": {
+      "product": "Azure Mistral Models",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 0.5,
+        "meter": "Large 3 Inp glbl Tokens",
+        "since": "2025-12-01",
+        "id": "e792cbde-bf40-5b20-a7f4-c8d96f9f0715"
+      },
+      "output": {
+        "usd": 1.5,
+        "meter": "Large 3 Outp glbl Tokens",
+        "since": "2025-12-01",
+        "id": "f11c69c0-89be-540c-a1fd-3f7ccb954851"
+      }
+    },
+    "cohere-command-a": {
+      "product": "Cohere Models",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 10.0,
+        "meter": "Command A Outp Glbl Tokens",
+        "since": "2026-02-01",
+        "id": "2c76624f-ee1c-5c3b-b89e-57266d0b002f"
+      },
+      "input": {
+        "usd": 2.5,
+        "meter": "Command A Inp Glbl Tokens",
+        "since": "2026-02-01",
+        "id": "4aafed91-5c97-517d-a6f9-67e1dc65e8e0"
+      }
+    },
+    "computer-use-preview": {
+      "product": "Azure OpenAI",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 3.0,
+        "meter": "computer-use-inpt-glbl Tokens",
+        "since": "2025-03-01",
+        "id": "44cd2b1c-4281-53e0-ba2e-ea95df896572"
+      },
+      "output": {
+        "usd": 12.0,
+        "meter": "computer-use-outp-glbl Tokens",
+        "since": "2025-03-01",
+        "id": "7b950c2c-3164-5cfd-891a-2d9f7d12295f"
+      }
+    },
+    "gpt-4.1": {
+      "product": "Azure OpenAI",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 2.0,
+        "meter": "gpt 4.1 Inp glbl Tokens",
+        "since": "2025-04-01",
+        "id": "5d73b08e-8cfd-51c4-bfb1-aaa5a2c47a2b"
+      },
+      "output": {
+        "usd": 8.0,
+        "meter": "gpt 4.1 Outp glbl Tokens",
+        "since": "2025-04-01",
+        "id": "9ee6da2e-c336-5ffb-b970-6c4eb086d0bb"
+      }
+    },
+    "gpt-4.1-mini": {
+      "product": "Azure OpenAI",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 0.4,
+        "meter": "gpt 4.1 mini Inp glbl Tokens",
+        "since": "2025-04-01",
+        "id": "57521dfc-bef8-5487-b986-74c323006a82"
+      },
+      "output": {
+        "usd": 1.6,
+        "meter": "gpt 4.1 mini Outp glbl Tokens",
+        "since": "2025-04-01",
+        "id": "9e3ce534-5dc7-5335-974b-9d0c96250659"
+      }
+    },
+    "gpt-4.1-nano": {
+      "product": "Azure OpenAI",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 0.1,
+        "meter": "gpt 4.1 nano Inp glbl Tokens",
+        "since": "2025-04-01",
+        "id": "4c589c44-ce68-5972-a41e-8a9ecff0b87e"
+      },
+      "output": {
+        "usd": 0.4,
+        "meter": "gpt 4.1 nano Outp glbl Tokens",
+        "since": "2025-04-01",
+        "id": "add6ade7-2fe1-57aa-b94a-adaf767084c3"
+      }
+    },
+    "gpt-4o": {
+      "product": "Azure OpenAI",
+      "version": "2024-11-20",
+      "short": false,
+      "output": {
+        "usd": 10.0,
+        "meter": "gpt 4o 1120 Outp glbl Tokens",
+        "since": "2024-12-01",
+        "id": "39ae1495-1ea6-51c4-b153-3b303891275b"
+      },
+      "input": {
+        "usd": 2.5,
+        "meter": "gpt 4o 1120 Inp glbl Tokens",
+        "since": "2024-12-01",
+        "id": "e44b94b3-934f-5f67-bf3a-c9a64d3a83d5"
+      }
+    },
+    "gpt-4o-mini": {
+      "product": "Azure OpenAI",
+      "version": "2024-07-18",
+      "short": false,
+      "output": {
+        "usd": 0.6,
+        "meter": "gpt-4o-mini-0718-Outp-glbl Tokens",
+        "since": "2024-07-01",
+        "id": "5ed304ac-5888-55fb-baa2-8780d3698f81"
+      },
+      "input": {
+        "usd": 0.15,
+        "meter": "gpt-4o-mini-0718-Inp-glbl Tokens",
+        "since": "2024-07-01",
+        "id": "d11e204d-d190-546c-9927-f9887ce16ed2"
+      }
+    },
+    "gpt-5": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 1.25,
+        "meter": "GPT 5 Inpt Glbl 1M Tokens",
+        "since": "2025-08-01",
+        "id": "2b5dfbb1-3022-533b-af98-bbd05f2e86a2"
+      },
+      "output": {
+        "usd": 10.0,
+        "meter": "GPT 5 outpt Glbl 1M Tokens",
+        "since": "2025-08-01",
+        "id": "c1a67ed6-4b03-5612-b23d-ceae8cc91046"
+      }
+    },
+    "gpt-5-codex": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 1.25,
+        "meter": "gpt-5-codex-inp-glbl Tokens",
+        "since": "2025-09-01",
+        "id": "941558e4-f3bd-5888-ac70-e1144938f400"
+      },
+      "output": {
+        "usd": 10.0,
+        "meter": "gpt-5-codex-out-glbl Tokens",
+        "since": "2025-09-01",
+        "id": "aff515f1-3d2b-56ed-9371-f4adcddb9b7a"
+      }
+    },
+    "gpt-5-mini": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 2.0,
+        "meter": "GPT 5 Mini outpt Glbl 1M Tokens",
+        "since": "2025-08-01",
+        "id": "b9ce889d-2272-584c-a68c-c9f120813746"
+      },
+      "input": {
+        "usd": 0.25,
+        "meter": "GPT 5 Mini Inpt Glbl 1M Tokens",
+        "since": "2025-08-01",
+        "id": "c49bbc0f-4a04-5700-b71a-92aa11ab9cee"
+      }
+    },
+    "gpt-5-nano": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 0.05,
+        "meter": "GPT 5 Nano Inpt Glbl 1M Tokens",
+        "since": "2025-08-01",
+        "id": "bb3530f3-00a2-5a99-ac10-5f0a15ce6705"
+      },
+      "output": {
+        "usd": 0.4,
+        "meter": "GPT 5 Nano outpt Glbl 1M Tokens",
+        "since": "2025-08-01",
+        "id": "e7a655a7-30f1-5aa7-a06c-2f525ee584aa"
+      }
+    },
+    "gpt-5-pro": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 120.0,
+        "meter": "gpt 5 pro out glbl Tokens",
+        "since": "2025-10-01",
+        "id": "128106d5-7cdd-5e18-960f-844dd4f4b7fa"
+      },
+      "input": {
+        "usd": 15.0,
+        "meter": "gpt 5 pro inp glbl Tokens",
+        "since": "2025-10-01",
+        "id": "729b817b-a913-5588-8769-6238b61491ad"
+      }
+    },
+    "gpt-5.1": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 10.0,
+        "meter": "GPT 5.1 opt Gl 1M Tokens",
+        "since": "2025-11-01",
+        "id": "2d5597c3-b4c5-520f-9ab9-00b84c8649b4"
+      },
+      "input": {
+        "usd": 1.25,
+        "meter": "GPT 5.1 inp Gl 1M Tokens",
+        "since": "2025-11-01",
+        "id": "d16338c8-7f13-5ddb-9a2c-89f7622af0c0"
+      }
+    },
+    "gpt-5.1-codex": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 10.0,
+        "meter": "5.1 codex opt Gl 1M Tokens",
+        "since": "2025-11-01",
+        "id": "99e0ade9-5815-59a5-a16b-1f63beaa54af"
+      },
+      "input": {
+        "usd": 1.25,
+        "meter": "5.1 codex inp Gl 1M Tokens",
+        "since": "2025-11-01",
+        "id": "e67fb8b5-7491-5cb6-9c2e-936535018cdd"
+      }
+    },
+    "gpt-5.1-codex-max": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 10.0,
+        "meter": "5.1 codex max opt Gl 1M Tokens",
+        "since": "2025-12-01",
+        "id": "5df13893-1130-5b05-8992-f4f0c07f3c8a"
+      },
+      "input": {
+        "usd": 1.25,
+        "meter": "5.1 codex max inp Gl 1M Tokens",
+        "since": "2025-12-01",
+        "id": "dde0359c-8f07-5c7d-bec1-bee3ad77c199"
+      }
+    },
+    "gpt-5.1-codex-mini": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 2.0,
+        "meter": "5.1 codex mini opt Gl 1M Tokens",
+        "since": "2025-11-01",
+        "id": "0f0f2332-d069-5e89-bd91-da321af6de4c"
+      },
+      "input": {
+        "usd": 0.25,
+        "meter": "5.1 codex mini inp Gl 1M Tokens",
+        "since": "2025-11-01",
+        "id": "2ccffd0b-1d2c-5808-8bff-8c745a4eb5e3"
+      }
+    },
+    "gpt-5.2": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 1.75,
+        "meter": "GPT 5.2 inp Gl 1M Tokens",
+        "since": "2025-12-01",
+        "id": "51939794-a203-55a3-9b6e-98876279ec33"
+      },
+      "output": {
+        "usd": 14.0,
+        "meter": "GPT 5.2 opt Gl 1M Tokens",
+        "since": "2025-12-01",
+        "id": "77a42d90-dbe2-5e8c-b378-bbcc7d890ed8"
+      }
+    },
+    "gpt-5.2-codex": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 1.75,
+        "meter": "5.2 codex inp Gl 1M Tokens",
+        "since": "2026-01-01",
+        "id": "270aa9cf-18eb-5c15-b551-d287589e8827"
+      },
+      "output": {
+        "usd": 14.0,
+        "meter": "5.2 codex opt Gl 1M Tokens",
+        "since": "2026-01-01",
+        "id": "ef642e60-41f8-5c70-b7d8-14d79d48b19d"
+      }
+    },
+    "gpt-5.3-codex": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 14.0,
+        "meter": "5.3 codex opt Gl 1M Tokens",
+        "since": "2026-03-01",
+        "id": "5939e5eb-9b75-5b4b-8873-2915ec3110b2"
+      },
+      "input": {
+        "usd": 1.75,
+        "meter": "5.3 codex inp Gl 1M Tokens",
+        "since": "2026-03-01",
+        "id": "c6d293b0-79fd-56b1-a616-a6882d3453da"
+      }
+    },
+    "gpt-5.4": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 15.0,
+        "meter": "5.4 opt Gl 1M Tokens",
+        "since": "2026-03-01",
+        "id": "41bf7d2a-41b0-5d95-a8eb-ab269852b32b"
+      },
+      "input": {
+        "usd": 2.5,
+        "meter": "5.4 inp Gl 1M Tokens",
+        "since": "2026-03-01",
+        "id": "5df1b121-9609-57d5-9211-4ede8b30ad19"
+      }
+    },
+    "gpt-5.4-mini": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 4.5,
+        "meter": "5.4 mini Opt Gl 1M Tokens",
+        "since": "2026-03-01",
+        "id": "5d711bbe-b247-5277-891f-a99e24468d2d"
+      },
+      "input": {
+        "usd": 0.75,
+        "meter": "5.4 mini Inp Gl 1M Tokens",
+        "since": "2026-03-01",
+        "id": "fa5f9dcf-3bf0-50ea-8c22-7daa13474f66"
+      }
+    },
+    "gpt-5.4-nano": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "output": {
+        "usd": 1.25,
+        "meter": "5.4 nano Opt Gl 1M Tokens",
+        "since": "2026-03-01",
+        "id": "8f0abeab-9213-57ba-bb6d-37c9d1ee001f"
+      },
+      "input": {
+        "usd": 0.2,
+        "meter": "5.4 nano Inp Gl 1M Tokens",
+        "since": "2026-03-01",
+        "id": "936d0d31-a73d-57ef-9537-1f770ed86d8b"
+      }
+    },
+    "gpt-5.4-pro": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 30.0,
+        "meter": "5.4 pro inp Gl 1M Tokens",
+        "since": "2026-03-01",
+        "id": "7d647a7f-9eb4-5274-ae3b-671a59a1b720"
+      },
+      "output": {
+        "usd": 180.0,
+        "meter": "5.4 pro opt Gl 1M Tokens",
+        "since": "2026-03-01",
+        "id": "b167a842-38cb-5bb0-a0b3-95156a6cf59d"
+      }
+    },
+    "gpt-5.5": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": true,
+      "input": {
+        "usd": 5.0,
+        "meter": "5.5 ShortCo inp Gl 1M Tokens",
+        "since": "2026-05-01",
+        "id": "0ccc177f-5e8b-58aa-b199-de642e97f0e7"
+      },
+      "output": {
+        "usd": 30.0,
+        "meter": "5.5 ShortCo opt Gl 1M Tokens",
+        "since": "2026-05-01",
+        "id": "299dda6c-69f8-53dd-aaa4-aa5bdec0df70"
+      }
+    },
+    "gpt-5.6-luna": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": true,
+      "output": {
+        "usd": 1.2,
+        "meter": "5.6 luna ShortCo Opt Std Gl 1M Tokens",
+        "since": "2026-08-01",
+        "id": "0edf673f-01f3-55db-b300-3aaf436652c8"
+      },
+      "input": {
+        "usd": 0.2,
+        "meter": "5.6 luna ShortCo Inp Std Gl 1M Tokens",
+        "since": "2026-08-01",
+        "id": "1e606a78-a5c9-5eaf-8d82-4144957c289d"
+      }
+    },
+    "gpt-5.6-sol": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": true,
+      "output": {
+        "usd": 20.0,
+        "meter": "5.6 sol ShortCo Opt Std Gl 1M Tokens",
+        "since": "2026-09-01",
+        "id": "3b6e8e21-73bd-5697-badb-6b5618843d60"
+      },
+      "input": {
+        "usd": 4.0,
+        "meter": "5.6 sol ShortCo Inp Std Gl 1M Tokens",
+        "since": "2026-09-01",
+        "id": "f7d036c6-c2e3-5149-8ca2-7d46907199f9"
+      }
+    },
+    "gpt-5.6-terra": {
+      "product": "Azure OpenAI GPT5",
+      "version": "",
+      "short": true,
+      "input": {
+        "usd": 2.0,
+        "meter": "5.6 terra ShortCo Inp Std Gl 1M Tokens",
+        "since": "2026-08-01",
+        "id": "23202329-568f-5ee3-b4fd-dd49947f5efb"
+      },
+      "output": {
+        "usd": 12.0,
+        "meter": "5.6 terra ShortCo Opt Std Gl 1M Tokens",
+        "since": "2026-08-01",
+        "id": "52393741-2230-5f8f-b556-5a268d8ac304"
+      }
+    },
+    "gpt-6-astra": {
+      "product": "Azure OpenAI GPT6",
+      "version": "",
+      "short": true,
+      "input": {
+        "usd": 10.0,
+        "meter": "6-astra ShortCo Inp Std Gl 1M Tokens",
+        "since": "2026-09-01",
+        "id": "b99c1012-a704-5c46-b858-de194d5c30e5"
+      },
+      "output": {
+        "usd": 50.0,
+        "meter": "6-astra ShortCo Opt Std Gl 1M Tokens",
+        "since": "2026-09-01",
+        "id": "ca1971c6-c96a-5b89-a08e-b6e11422e595"
+      }
+    },
+    "gpt-6-luna": {
+      "product": "Azure OpenAI GPT6",
+      "version": "",
+      "short": true,
+      "output": {
+        "usd": 0.5,
+        "meter": "6-luna ShortCo Opt Std Gl 1M Tokens",
+        "since": "2026-09-01",
+        "id": "7735b966-17da-5761-b529-5803b647e4bd"
+      },
+      "input": {
+        "usd": 0.1,
+        "meter": "6-luna ShortCo Inp Std Gl 1M Tokens",
+        "since": "2026-09-01",
+        "id": "80f11337-cd24-59ba-9ab0-cbab03513224"
+      }
+    },
+    "gpt-6-sol": {
+      "product": "Azure OpenAI GPT6",
+      "version": "",
+      "short": true,
+      "output": {
+        "usd": 10.0,
+        "meter": "6-sol ShortCo Opt Std Gl 1M Tokens",
+        "since": "2026-09-01",
+        "id": "1bb3a4f8-ea6d-5c3d-bff0-0e3e5bc268bb"
+      },
+      "input": {
+        "usd": 2.0,
+        "meter": "6-sol ShortCo Inp Std Gl 1M Tokens",
+        "since": "2026-09-01",
+        "id": "2997301e-705c-5050-a151-b513b64cd5f3"
+      }
+    },
+    "gpt-6.1-sol": {
+      "product": "Azure OpenAI GPT6",
+      "version": "",
+      "short": true,
+      "input": {
+        "usd": 2.0,
+        "meter": "6.1-sol ShortCo Inp Std Gl 1M Tokens",
+        "since": "2026-10-01",
+        "id": "146da5d0-1643-56df-ac51-9dbadafb7ba4"
+      },
+      "output": {
+        "usd": 10.0,
+        "meter": "6.1-sol ShortCo Opt Std Gl 1M Tokens",
+        "since": "2026-10-01",
+        "id": "1a0d434b-1dba-5668-bc5e-2b033414246f"
+      }
+    },
+    "grok-4.3": {
+      "product": "Azure Grok Models",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 1.25,
+        "meter": "4.3 Inp Glbl Tokens",
+        "since": "2026-05-01",
+        "id": "45f335ba-b1b5-5baa-9433-ff17110b7e25"
+      },
+      "output": {
+        "usd": 2.5,
+        "meter": "4.3 Outp Glbl Tokens",
+        "since": "2026-05-01",
+        "id": "b956c8fc-6061-56e3-ad9e-dc33941e3f59"
+      }
+    },
+    "grok-4.6": {
+      "product": "Azure Grok Models",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 2.0,
+        "meter": "4.6 Inp Glbl Tokens",
+        "since": "2026-09-01",
+        "id": "3a59c7f8-5366-5fcd-8ed8-754699934592"
+      },
+      "output": {
+        "usd": 6.0,
+        "meter": "4.6 Outp Glbl Tokens",
+        "since": "2026-09-01",
+        "id": "ed6ab9a1-669d-5daa-aef4-1cd328f0da61"
+      }
+    },
+    "grok-4.7": {
+      "product": "Azure Grok Models",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 2.0,
+        "meter": "4.7 Inp glbl 1M Tokens",
+        "since": "2026-10-01",
+        "id": "59f3dd2e-bb58-5ae2-9486-2ff2ec9cb146"
+      },
+      "output": {
+        "usd": 6.0,
+        "meter": "4.7 Outp glbl 1M Tokens",
+        "since": "2026-10-01",
+        "id": "e8e284f8-b569-51f6-9694-f284638a35f8"
+      }
+    },
+    "mistral-large-4-latest": {
+      "product": "Azure Mistral Models",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 0.7,
+        "meter": "Large 4 Inp Glbl Tokens",
+        "since": "2026-11-01",
+        "id": "36be81d0-0d8f-52a2-83ef-8aeaaf815f5a"
+      },
+      "output": {
+        "usd": 2.1,
+        "meter": "Large 4 Outp Glbl Tokens",
+        "since": "2026-11-01",
+        "id": "6b430214-adaf-5d7f-bd54-2cab7a3914b2"
+      }
+    },
+    "mistral-medium-3-5": {
+      "product": "Azure Mistral Models",
+      "version": "",
+      "short": false,
+      "input": {
+        "usd": 1.5,
+        "meter": "MM3.5 Inp glbl Tokens",
+        "since": "2026-06-01",
+        "id": "a7dd0331-0a76-5778-a809-10011d5912a9"
+      },
+      "output": {
+        "usd": 7.5,
+        "meter": "MM3.5 Outp glbl Tokens",
+        "since": "2026-06-01",
+        "id": "f193bfd0-2300-5bf5-95d8-9903aaf32262"
+      }
+    }
+  }
+}

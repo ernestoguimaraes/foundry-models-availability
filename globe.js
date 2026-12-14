@@ -1,5 +1,5 @@
 import * as T from './vendor/build/three.module.min.js';
-import { countryName, t } from './i18n.js?v=cities';
+import { countryName, t } from './i18n.js?v=pricing';
 import { createLandmarks } from './landmarks.js';
 
 const rad = Math.PI / 180;
@@ -273,6 +273,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   const landmarks = createLandmarks(scene,regions,areas,caption);
   let width, height, radius, lat = 18, lon = -32, zoom = 1, animation;
   function draw(dt = 0) {
+    if (!width || height <= 0) return;
     const scale = radius*zoom;
     traffic(dt,width,height,scale);
     camera.left = -width/(2*scale);
@@ -315,6 +316,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   const resize = new ResizeObserver(() => {
     width = container.clientWidth;
     height = container.clientHeight - legend.offsetHeight;
+    if (!width || height <= 0) return;
     radius = Math.min(width*.405,height*.43);
     renderer.setSize(width,height);
     draw();

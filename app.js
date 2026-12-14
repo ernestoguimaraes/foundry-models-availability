@@ -1,5 +1,6 @@
-import { areas, createGlobe } from './globe.js?v=cities';
-import { countryName, setLanguage, t } from './i18n.js?v=cities';
+import { areas, createGlobe } from './globe.js?v=pricing';
+import { countryName, setLanguage, t } from './i18n.js?v=pricing';
+import { setupCosts } from './costs.js';
 
 const $ = id => document.getElementById(id);
 const dialog = document.querySelector('dialog');
@@ -39,6 +40,7 @@ language.onchange = () => {
   translate();
 };
 translate();
+setupCosts();
 
 async function load(file) {
   const result = file === 'models'
@@ -211,9 +213,9 @@ async function start() {
     requestAnimationFrame(overview);
   };
   document.onkeydown = event => {
-    if (event.key === '/' && !dialog.open && event.target !== $('search')) {
+    if (event.key === '/' && !dialog.open && event.target.tagName !== 'INPUT') {
       event.preventDefault();
-      $('search').focus();
+      ($('atlas').hidden ? $('priceSearch') : $('search')).focus();
     }
   };
   language.addEventListener('change',translateCatalog);

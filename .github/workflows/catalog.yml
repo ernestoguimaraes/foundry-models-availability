@@ -1,4 +1,4 @@
-name: Atualizar catálogo do Microsoft Learn
+name: Atualizar catálogo e preços do Azure
 on:
   schedule:
     - cron: '17 6 * * *'
@@ -22,17 +22,19 @@ jobs:
         run: |
           python -m pip install --index-url https://packagefeedproxy.microsoft.io/pypi/simple beautifulsoup4==4.13.5
           python update.py
+      - name: Sincronizar Azure Retail Prices
+        run: python prices.py
       - name: Salvar mudanças
         id: catalog
         run: |
-          if git diff --quiet -- models.json; then
-            echo "Catálogo sem alterações."
+          if git diff --quiet -- models.json prices.json; then
+            echo "Catálogo e preços sem alterações."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add models.json
-          git commit -m "chore: update Foundry availability from Microsoft Learn"
+          git add models.json prices.json
+          git commit -m "chore: refresh Foundry catalog and Azure retail prices"
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
       # GITHUB_TOKEN pushes do not trigger the branch-based Pages build.
@@ -40,7 +42,7 @@ jobs:
         if: steps.catalog.outputs.changed == 'true'
         run: |
           mkdir site
-          cp -r index.html style.css app.js globe.js landmarks.js i18n.js models.json regions.json world.json vendor site/
+          cp -r index.html style.css app.js globe.js landmarks.js i18n.js costs.js costs.css models.json prices.json regions.json world.json vendor site/
       - uses: actions/upload-pages-artifact@v3
         if: steps.catalog.outputs.changed == 'true'
         with:

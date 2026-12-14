@@ -14,6 +14,16 @@ Each dot represents an approximate Azure region. A country is highlighted when a
 
 **The atlas shows documented deployment availability.** It does not report live capacity, subscription quotas, purchase eligibility, or where a request will be processed. For Claude, eligibility also depends on your subscription and billing country or region.
 
+## Estimate token costs
+
+Open [Costs](https://ernestoguimaraes.github.io/foundry-models-availability/?lang=en-US#costs) and enter aggregate input and output token counts. Search by model, then click a bar or use the dropdown to compare up to two models. The bars show input and output costs on a common scale for the filtered results. Selections persist across searches. Expand **Azure meters** to inspect the source meters and effective dates.
+
+![Cost estimates and a comparison of two models](docs/costs.png)
+
+The [Azure Retail Prices REST API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) supplies USD consumption rates for **Global Standard in East US 2**. [prices.py](prices.py) follows pagination, matches global text meters to the availability catalog and converts 1K and 1M rates to USD per million tokens. For dated meters the latest complete matching version is shown. The estimate is `(input tokens × input rate + output tokens × output rate) / 1,000,000`.
+
+These are retail estimates, not quotes. They exclude taxes, negotiated discounts, cached input, batch, long context and non-text charges. Short-context rates apply where metered separately. Missing pairs (including Claude in the initial snapshot) are omitted, never treated as free. Token counts stay in the browser.
+
 ## Data sources
 
 The catalog combines two sets of regional deployment tables from Microsoft Learn:
@@ -23,9 +33,9 @@ The catalog combines two sets of regional deployment tables from Microsoft Learn
 | [Region availability for Foundry Models sold by Azure](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability?tabs=az-americas&pivots=standard) | Model versions and regions for standard, provisioned, and batch deployments. Global Standard Flex is listed separately. |
 | [Foundry Models from partners and community](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners?tabs=az-americas#region-availability-by-deployment-type) | Anthropic Claude entries from **Region availability by deployment type**, not the country lists for purchasing offers. |
 
-The [GitHub Actions workflow](.github/workflows/catalog.yml) runs daily at **06:17 UTC (03:17 Brasília time)**. It runs [update.py](update.py) to read both sources, validate the tables, and generate [models.json](models.json). It publishes changes only when the catalog differs. If validation fails, the previous catalog stays online. [View refresh history](https://github.com/ernestoguimaraes/foundry-models-availability/actions/workflows/catalog.yml).
+The [GitHub Actions workflow](.github/workflows/catalog.yml) runs daily at **06:17 UTC (03:17 Brasília time)**. It runs [update.py](update.py) to read both sources, validate the tables, and generate [models.json](models.json). [View refresh history](https://github.com/ernestoguimaraes/foundry-models-availability/actions/workflows/catalog.yml).
 
-The dates in the footer and **About the data** dialog come from the source articles, not the last workflow run. The screenshot above is a snapshot; current counts may differ.
+The same workflow runs `python prices.py` after `python update.py` and publishes both snapshots together. The availability dates are article dates; the price date is the UTC retrieval day in [prices.json](prices.json). A new collection day updates that date even if rates are unchanged. If either step fails, neither snapshot is published.
 
 ## Run locally
 
