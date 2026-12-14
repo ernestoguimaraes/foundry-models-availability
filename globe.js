@@ -1,5 +1,6 @@
 import * as T from './vendor/build/three.module.min.js';
-import { countryName, t } from './i18n.js?v=sources';
+import { countryName, t } from './i18n.js?v=cities';
+import { createLandmarks } from './landmarks.js';
 
 const rad = Math.PI / 180;
 const clamp = T.MathUtils.clamp;
@@ -269,6 +270,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   });
 
   const traffic = spaceTraffic(scene);
+  const landmarks = createLandmarks(scene,regions,areas,caption);
   let width, height, radius, lat = 18, lon = -32, zoom = 1, animation;
   function draw(dt = 0) {
     const scale = radius*zoom;
@@ -294,10 +296,12 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
       label.visible = false;
       if (active && pin.visible) positions.push({x:x*scale,y:y*scale,z,label,region});
     }
+    const sites = landmarks.layout(rotation,scale,zoom,width,height,positions,dt);
     positions.sort((a,b) => b.region.models.size-a.region.models.size);
     for (const {x,y,z,label,region} of positions) {
       const w = region.name.length*3.4+6;
       if (z < .24 || Math.abs(x)+w > width/2-8 || Math.abs(y-19) > height/2-42 ||
+          sites.some(p => Math.abs(p.x-x)<w+p.w && Math.abs(p.y-y+19)<p.h+10) ||
           labels.some(p => Math.abs(p.x-x)<w+p.w && Math.abs(p.y-y)<23) ||
           positions.some(p => Math.abs(p.x-x)<w+6 && Math.abs(p.y-y+19)<16)) continue;
       labels.push({x,y,w});
@@ -391,9 +395,13 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
       const d = Math.hypot(x-width/2-pin.position.x*radius*zoom,y-height/2+pin.position.y*radius*zoom);
       if (d < distance) { nearest = region; distance = d; }
     }
+    const site = landmarks.at(x-width/2,height/2-y);
     if (nearest) {
       if (click) return onRegion(nearest);
       tip.textContent = `${nearest.name} · ${nearest.models.size} ${t(nearest.models.size === 1 ? 'model' : 'models')}`;
+    } else if (site) {
+      if (click) return onRegion(site.region);
+      tip.textContent = `${site.city} · ${site.title}`;
     } else {
       ray.setFromCamera({x:x*2/width-1,y:1-y*2/height},camera);
       const uv = ray.intersectObject(earth)[0]?.uv;

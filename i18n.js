@@ -68,6 +68,10 @@ const messages = {
     'O mapa mostra regiões de implantação de modelos vendidos pelo Azure e do Claude da Anthropic, não o local de processamento. O Claude exige uma assinatura paga elegível e uma conta de cobrança em um país ou região atendido pela Anthropic. A capacidade e as cotas podem variar.',
     'The map shows deployment regions for models sold by Azure and Anthropic Claude, not processing locations. Claude requires an eligible paid subscription and a billing account in a country or region supported by Anthropic. Capacity and quotas may vary.',
     'El mapa muestra las regiones de implementación de modelos vendidos por Azure y de Claude de Anthropic, no el lugar de procesamiento. Claude requiere una suscripción de pago apta y una cuenta de facturación en un país o región admitido por Anthropic. La capacidad y las cuotas pueden variar.'],
+  cities: [
+    'Aproxime o globo para ver as cidades. As miniaturas são referências culturais, não locais de datacenters. Clique em uma delas para explorar a região Azure associada.',
+    'Zoom in to see cities. Miniatures are cultural landmarks, not data center locations. Select one to explore its associated Azure region.',
+    'Acerca el globo para ver las ciudades. Las miniaturas son referencias culturales, no ubicaciones de centros de datos. Selecciona una para explorar la región de Azure asociada.'],
   markers: [
     'Cada ponto representa uma região aproximada. Um país fica destacado quando ao menos uma região atende aos filtros. As contagens agrupam versões do mesmo modelo. Selecione uma região para consultar as versões.',
     'Each dot marks an approximate region location. Countries are highlighted when at least one region matches the filters. Counts group versions of the same model. Select a region to see versions.',

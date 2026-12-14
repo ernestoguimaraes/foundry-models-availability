@@ -1,5 +1,5 @@
-import { areas, createGlobe } from './globe.js?v=sources';
-import { countryName, setLanguage, t } from './i18n.js?v=sources';
+import { areas, createGlobe } from './globe.js?v=cities';
+import { countryName, setLanguage, t } from './i18n.js?v=cities';
 
 const $ = id => document.getElementById(id);
 const dialog = document.querySelector('dialog');
@@ -19,7 +19,7 @@ function translate() {
     $(key).setAttribute('aria-label',t(key));
   }
   for (const key of ['reset','home','plus','minus']) $(key).title = t(key);
-  for (const key of ['byRegion','byModel','sourcesTitle','schedule','navigation','coverage','markers','credits']) {
+  for (const key of ['byRegion','byModel','sourcesTitle','schedule','navigation','coverage','markers','cities','credits']) {
     $(key).textContent = t(key);
   }
   $('search').placeholder = `${t('search')}…`;
