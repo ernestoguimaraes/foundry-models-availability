@@ -24,6 +24,116 @@ function sprite(ctx) {
   return new T.Sprite(new T.SpriteMaterial({map, depthTest: false, transparent: true}));
 }
 
+function spacecraft(kind) {
+  const ctx = surface(256,256);
+  ctx.translate(128,128);
+  ctx.scale(2,2);
+  const metal = ctx.createLinearGradient(0,-15,0,16);
+  metal.addColorStop(0,'#f6fbff');
+  metal.addColorStop(.48,'#bcd4e9');
+  metal.addColorStop(1,'#506984');
+  function shape(path, color) {
+    ctx.fillStyle = color;
+    ctx.fill(new Path2D(path));
+  }
+  function oval(x,y,w,h,color) {
+    ctx.beginPath();
+    ctx.ellipse(x,y,w,h,0,0,2*Math.PI);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  if (kind === 'satellite') {
+    ctx.fillStyle = metal;
+    ctx.fillRect(-46,-3,92,6);
+    for (const x of [-59,20]) {
+      ctx.fillStyle = '#95c9f9';
+      ctx.fillRect(x,-14,39,28);
+      ctx.fillStyle = '#315b9b';
+      for (let i=0; i<4; i++) {
+        ctx.fillRect(x+2+i*9,-12,8,11);
+        ctx.fillRect(x+2+i*9,1,8,11);
+      }
+    }
+    shape('M-13 -17H13V17H-13Z','#dcaa65');
+    shape('M-12 -11H12V11H-12Z M-3 15H3V26H-3Z',metal);
+    shape('M-18 34Q0 10 18 34Q0 28 -18 34',metal);
+    shape('M-2 28H2V40H-2Z','#8baac4');
+    oval(0,40,4,4,'#76ffea');
+  } else if (kind === 'rocket') {
+    ctx.shadowColor = '#ff9952';
+    ctx.shadowBlur = 16;
+    shape('M-22 -8Q-42 -10 -61 0Q-42 10 -22 8','#ff9648');
+    shape('M-22 -5L-48 0L-22 5','#fff4b9');
+    ctx.shadowBlur = 0;
+    shape('M-29 -10H-12V10H-29Z','#617b9b');
+    shape('M5 0Q-7 -29 -32 -25L-20 0L-32 25Q-7 29 5 0','#ec7460');
+    shape('M-21 -11Q20 -23 55 0Q20 23 -21 11Z',metal);
+    shape('M31 -11Q46 -7 55 0Q46 7 31 11Z','#f3866e');
+    oval(12,0,11,11,'#385678');
+    oval(12,0,7,7,'#70dbed');
+    oval(14,-3,3,2,'white');
+  } else {
+    ctx.shadowColor = '#66fbe2';
+    ctx.shadowBlur = 18;
+    oval(0,12,32,8,'#5fd9c5');
+    ctx.shadowBlur = 0;
+    oval(0,-6,27,27,'#529ca7');
+    oval(0,-8,22,22,'#8ae6d6');
+    oval(-7,-20,8,4,'#dcfff6');
+    oval(0,5,53,13,'#7473ad');
+    oval(0,0,53,12,metal);
+    for (const x of [-36,-18,0,18,36]) oval(x,6-x*x*.004,4,3,'#e6daff');
+  }
+  const ship = sprite(ctx);
+  ship.material.depthTest = true;
+  ship.material.depthWrite = false;
+  ship.renderOrder = 1;
+  return ship;
+}
+
+function spaceTraffic(scene) {
+  const satellite = spacecraft('satellite');
+  const rocket = spacecraft('rocket');
+  const ufo = spacecraft('ufo');
+  scene.add(satellite,rocket,ufo);
+  rocket.visible = ufo.visible = false;
+  const random = T.MathUtils.randFloat;
+  let angle = random(-.35,.35) + (Math.random() < .5 ? 0 : Math.PI);
+  let visitor = Math.random() < .5 ? rocket : ufo;
+  let elapsed = -random(3,8), duration = random(24,34);
+  let direction = 1;
+  return (dt, width, height, scale) => {
+    const size = clamp(Math.min(width,height)*.095,32,55);
+    const orbit = scale + size*.6;
+    angle += dt*.085;
+    // Depth testing lets the globe eclipse the craft without masking region labels.
+    const x = Math.cos(angle)*orbit;
+    const y = Math.sin(angle)*orbit*.88;
+    satellite.position.set((x*.94-y*.34)/scale,(x*.34+y*.94)/scale,-.4);
+    satellite.scale.setScalar(size/scale);
+    satellite.material.rotation = angle+.42;
+    elapsed += dt;
+    if (elapsed >= duration) {
+      visitor.visible = false;
+      visitor = visitor === rocket ? ufo : rocket;
+      elapsed = -random(6,16);
+      duration = random(24,34);
+      direction = Math.random() < .5 ? -1 : 1;
+    }
+    visitor.visible = elapsed >= 0;
+    if (!visitor.visible) return;
+    const progress = elapsed/duration;
+    const distance = width+size*2;
+    const flightX = (progress-.5)*distance*direction;
+    const flightY = visitor === rocket ? height*(progress*.42-.45)
+      : -height*.32 + Math.sin(elapsed*.85)*8;
+    visitor.position.set(flightX/scale,flightY/scale,-.5);
+    visitor.scale.setScalar(size/scale);
+    visitor.material.rotation = visitor === rocket
+      ? Math.atan2(height*.42,direction*distance) : Math.sin(elapsed*.7)*.13;
+  };
+}
+
 function beacon(tone) {
   const ctx = surface(96, 96);
   const glow = ctx.createRadialGradient(48,48,0,48,48,48);
@@ -158,9 +268,11 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
     return {region, point, pin, label};
   });
 
+  const traffic = spaceTraffic(scene);
   let width, height, radius, lat = 18, lon = -32, zoom = 1, animation;
-  function draw() {
+  function draw(dt = 0) {
     const scale = radius*zoom;
+    traffic(dt,width,height,scale);
     camera.left = -width/(2*scale);
     camera.right = -camera.left;
     camera.top = height/(2*scale);
@@ -199,7 +311,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   const resize = new ResizeObserver(() => {
     width = container.clientWidth;
     height = container.clientHeight - legend.offsetHeight;
-    radius = Math.min(width*.46,height*.445);
+    radius = Math.min(width*.405,height*.43);
     renderer.setSize(width,height);
     draw();
   });
@@ -215,9 +327,10 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   }
   function rotate(now) {
     if (width && now-previous >= 1000/30) {
-      lon += Math.min(now-previous,100)*.002;
+      const dt = Math.min(now-previous,100)/1000;
+      lon += dt*2;
       previous = now;
-      draw();
+      draw(dt);
     }
     animation = requestAnimationFrame(rotate);
   }
