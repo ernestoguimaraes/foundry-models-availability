@@ -1,5 +1,5 @@
 import * as T from './vendor/build/three.module.min.js';
-import { countryName, t } from './i18n.js?v=pricing';
+import { countryName, t } from './i18n.js?v=levels';
 import { createLandmarks } from './landmarks.js';
 
 const rad = Math.PI / 180;

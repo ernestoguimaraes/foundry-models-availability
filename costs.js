@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=pricing';
+import { t } from './i18n.js?v=levels';
 
 const $ = id => document.getElementById(id);
 const normalize = text => text.toLowerCase().replace(/[\s._-]/g,'');
@@ -16,10 +16,22 @@ export function estimate(rate, input, output, perTokens) {
 }
 
 export function setupCosts() {
-  const picked = new Set();
-  const picker = $('pickModel');
+  const picked = ['',''];
+  const pickers = [$('pickModel'),$('pickSecond')];
   const counts = [$('inputTokens'),$('outputTokens')];
+  const sliders = [$('inputLevel'),$('outputLevel')];
+  const levels = [0,100,500,1000,5000,10000,25000,50000,100000,250000,500000,1000000,
+    2500000,5000000,10000000,25000000,50000000,100000000,500000000,1000000000];
+  let eligible, catalogNames;
   let data, failed = false, money;
+
+  function syncLevel(index) {
+    const slider = sliders[index], count = counts[index].valueAsNumber;
+    slider.max = levels.length - 1;
+    slider.value = levels.reduce((best,n,i) =>
+      Math.abs(n-count) < Math.abs(levels[best]-count) ? i : best,0);
+    slider.setAttribute('aria-valuetext',levels[slider.value].toLocaleString($('language').value));
+  }
 
   function changeView() {
     const costs = location.hash === '#costs';
@@ -38,12 +50,13 @@ export function setupCosts() {
   window.addEventListener('hashchange',changeView);
 
   function toggle(name) {
-    if (picked.has(name)) picked.delete(name);
-    else if (picked.size < 2) picked.add(name);
+    if (picked.includes(name)) picked[picked.indexOf(name)] = '';
+    else if (picked.includes('')) picked[picked.indexOf('')] = name;
     else {
       $('costMessage').textContent = t('limit');
       return;
     }
+    $('bars').scrollTop = 0;
     render();
   }
 
@@ -53,7 +66,7 @@ export function setupCosts() {
     const remove = element('button','×');
     remove.setAttribute('aria-label',`${t('remove')} ${name}`);
     remove.onclick = () => toggle(name);
-    panel.append(remove,element('h3',name),element('strong',money.format(total)));
+    panel.append(remove,element('h3',`${picked[0] === name ? 'A' : 'B'} · ${name}`),element('strong',money.format(total)));
     panel.append(element('small',`${rate.product}${rate.version ? ` · ${rate.version}` : ''}`));
     for (const [label,side,cost] of [['inKey','input',incoming],['outKey','output',outgoing]]) {
       const line = element('div',undefined,'subtotal');
@@ -81,7 +94,7 @@ export function setupCosts() {
     const {name,incoming,outgoing,total} = entry;
     const row = element('button',undefined,'costRow');
     row.dataset.model = name;
-    row.setAttribute('aria-pressed',picked.has(name));
+    row.setAttribute('aria-pressed',picked.includes(name));
     row.title = `${name} · ${t('inKey')}: ${money.format(incoming)} · ${t('outKey')}: ${money.format(outgoing)}`;
     const track = element('span',undefined,'track');
     const fill = element('span',undefined,'fill');
@@ -93,7 +106,9 @@ export function setupCosts() {
     row.append(element('span',name),track,element('b',money.format(total)));
     row.onclick = () => {
       toggle(name);
-      [...$('bars').children].find(node => node.dataset.model === name)?.focus({preventScroll:true});
+      const target = [...$('bars').children].find(node => node.dataset.model === name);
+      target?.focus({preventScroll:true});
+      target?.scrollIntoView({block:'nearest'});
     };
     return row;
   }
@@ -103,9 +118,15 @@ export function setupCosts() {
     const scroll = bars.scrollTop;
     bars.replaceChildren();
     details.replaceChildren();
-    $('slots').textContent = `${picked.size} / 2`;
-    picker.replaceChildren(new Option(t('pickModel'),''));
-    picker.disabled = true;
+    $('slots').textContent = `${picked.filter(Boolean).length} / 2`;
+    pickers.forEach((picker,i) => {
+      const slot = i ? 'B' : 'A';
+      const label = `${t('pickModel')} ${slot}`;
+      picker.setAttribute('aria-label',label);
+      picker.replaceChildren(new Option(label,''));
+      if (picked[i]) picker.add(new Option(`${slot} · ${picked[i]}`,picked[i],true,true));
+      picker.disabled = true;
+    });
     const invalid = counts.some(input => !input.validity.valid || !Number.isSafeInteger(input.valueAsNumber));
     const message = failed ? 'priceError' : !data ? 'syncing' : invalid ? 'invalidTokens' : '';
     $('costMessage').textContent = message ? t(message) : '';
@@ -115,21 +136,30 @@ export function setupCosts() {
     const entries = Object.entries(data.rates).map(([name,rate]) =>
       ({name,rate,...estimate(rate,input,output,data.perTokens)}));
     const matches = entries.filter(item => normalize(item.name).includes(query));
-    for (const {name} of matches) {
-      if (!picked.has(name)) picker.add(new Option(name,name));
-    }
-    picker.disabled = picker.length === 1 || picked.size === 2;
+    pickers.forEach((picker,i) => {
+      const slot = i ? 'B' : 'A';
+      for (const {name} of matches) {
+        if (!picked.includes(name)) picker.add(new Option(`${slot} · ${name}`,name));
+      }
+      picker.disabled = picker.length === 1;
+    });
     matches.sort((a,b)=>b.total-a.total || a.name.localeCompare(b.name));
-    for (const item of matches) bars.append(bar(item,matches[0].total));
-    if (!matches.length) bars.append(element('p',t('noRates')));
+    const selected = picked.filter(Boolean).map(name=>entries.find(item=>item.name===name));
+    const visible = [...selected,...matches.filter(item=>!picked.includes(item.name))];
+    const max = Math.max(0,...visible.map(item=>item.total));
+    for (const item of visible) bars.append(bar(item,max));
+    if (!matches.length) {
+      const found = catalogNames?.filter(name=>normalize(name).includes(query));
+      const reason = found?.length ? t(found.some(name=>eligible.has(name)) ? 'missingPair' : 'outsideScope') : t('noRates');
+      bars.append(element('p',reason));
+    }
     bars.scrollTop = scroll;
-    const selected = [...picked].map(name=>entries.find(item=>item.name===name));
     for (const item of selected) details.append(card(item));
     if (selected.length === 2) {
       const delta = Math.abs(selected[0].total-selected[1].total);
       const line = element('div',t('difference'),'delta');
       line.append(element('strong',money.format(delta)));
-      details.append(line);
+      details.prepend(line);
     } else {
       details.append(element('p',t('selectHint')));
     }
@@ -139,10 +169,12 @@ export function setupCosts() {
     const locale = $('language').value;
     money = new Intl.NumberFormat(locale,{style:'currency',currency:'USD',maximumFractionDigits:9});
     for (const key of ['availability','pricing','costTitle','inputLabel','outputLabel','findModel',
-      'chartTitle','inKey','outKey','compareTitle','estimateNote','priceInfo']) {
+      'chartTitle','inKey','outKey','compareTitle','estimateNote','priceInfo','clearCosts']) {
       $(key).textContent = t(key);
     }
-    picker.setAttribute('aria-label',t('pickModel'));
+    sliders.forEach((_,i)=>syncLevel(i));
+    if (eligible && data) $('priceRule').textContent = t('priceRule')
+      .replace('{priced}',Object.keys(data.rates).length).replace('{eligible}',eligible.size);
     if (data) {
       const date = new Date(data.date).toLocaleDateString(locale,{timeZone:'UTC',dateStyle:'medium'});
       $('priceStamp').textContent = `${t('synced')}: ${date} · ${data.mode} · East US 2`;
@@ -152,12 +184,36 @@ export function setupCosts() {
     changeView();
     render();
   }
-  picker.onchange = () => { if (picker.value) toggle(picker.value); };
+  pickers.forEach((picker,i) => {
+    picker.onchange = () => {
+      picked[i] = picker.value;
+      $('bars').scrollTop = 0;
+      render();
+    };
+  });
   $('priceSearch').oninput = () => { $('bars').scrollTop = 0; render(); };
   $('priceSearch').onkeydown = event => {
-    if (event.key === 'Enter' && !picker.disabled && picker.length === 2) toggle(picker.options[1].value);
+    if (event.key !== 'Enter' || !data || !event.target.value.trim()) return;
+    const query = normalize(event.target.value);
+    const matches = Object.keys(data.rates).filter(name=>normalize(name).includes(query));
+    const name = matches.find(name=>normalize(name)===query) || (matches.length===1 && matches[0]);
+    if (name && !picked.includes(name) && counts.every(field=>field.validity.valid)) toggle(name);
   };
-  for (const field of counts) field.oninput = render;
+  counts.forEach((field,i) => {
+    field.oninput = () => { syncLevel(i); render(); };
+    sliders[i].oninput = () => {
+      field.value = levels[sliders[i].value];
+      syncLevel(i);
+      render();
+    };
+  });
+  $('clearCosts').onclick = () => {
+    picked.fill('');
+    $('priceSearch').value = '';
+    $('bars').scrollTop = 0;
+    counts.forEach((field,i) => { field.value = 0; syncLevel(i); });
+    render();
+  };
   $('language').addEventListener('change',translate);
   translate();
   fetch('./prices.json',{cache:'no-cache'}).then(response=>{
@@ -176,4 +232,11 @@ export function setupCosts() {
     failed = true;
     render();
   });
+  return catalog => {
+    catalogNames = [...new Set(Object.values(catalog).flatMap(mode=>Object.keys(mode)))];
+    eligible = new Set(Object.entries(catalog['Global Standard'])
+      .filter(([,versions])=>Object.values(versions).some(regions=>regions.includes('eastus2')))
+      .map(([name])=>name));
+    translate();
+  };
 }

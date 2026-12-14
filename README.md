@@ -16,7 +16,7 @@ Each dot represents an approximate Azure region. A country is highlighted when a
 
 ## Estimate token costs
 
-Open [Costs](https://ernestoguimaraes.github.io/foundry-models-availability/?lang=en-US#costs) and enter aggregate input and output token counts. Search by model, then click a bar or use the dropdown to compare up to two models. The bars show input and output costs on a common scale for the filtered results. Selections persist across searches. Expand **Azure meters** to inspect the source meters and effective dates.
+Open [Costs](https://ernestoguimaraes.github.io/foundry-models-availability/?lang=en-US#costs) and use the sliders for preset volumes or type exact input and output token counts. Search by model, then click a bar or use the A/B selectors to compare or replace models. Selected models stay above the search results on the same scale. **Clear all** removes both selections, clears the search and zeros both counts. Expand **Azure meters** to inspect the source meters and effective dates.
 
 ![Cost estimates and a comparison of two models](docs/costs.png)
 

@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foundry Atlas — Disponibilidade de modelos</title>
 <link rel="stylesheet" href="style.css?v=sources">
-<link rel="stylesheet" href="costs.css">
+<link rel="stylesheet" href="costs.css?v=levels">
 <header>
   <i class="logo" aria-hidden="true"></i><strong>Foundry <em>Atlas</em></strong>
   <span class="brand">Microsoft Azure</span>
@@ -58,11 +58,20 @@
     <h1 id="costTitle"></h1>
     <span id="basis">Global Standard · East US 2 · USD</span>
   </div>
+  <p id="priceRule"></p>
   <div class="parameters">
-    <label><span id="inputLabel"></span><input id="inputTokens" type="number" inputmode="numeric" min="0" max="9007199254740991" step="1" required value="1000000"></label>
-    <label><span id="outputLabel"></span><input id="outputTokens" type="number" inputmode="numeric" min="0" max="9007199254740991" step="1" required value="250000"></label>
+    <div class="volume">
+      <label for="inputTokens" id="inputLabel"></label>
+      <input id="inputTokens" type="number" inputmode="numeric" min="0" max="9007199254740991" step="1" required value="1000000">
+      <input type="range" id="inputLevel" aria-labelledby="inputLabel">
+    </div>
+    <div class="volume">
+      <label for="outputTokens" id="outputLabel"></label>
+      <input id="outputTokens" type="number" inputmode="numeric" min="0" max="9007199254740991" step="1" required value="250000">
+      <input type="range" id="outputLevel" aria-labelledby="outputLabel">
+    </div>
     <label><span id="findModel"></span><input type="search" id="priceSearch" autocomplete="off" placeholder="gpt-4.1"></label>
-    <select id="pickModel" disabled></select>
+    <button id="clearCosts" type="button"></button>
   </div>
   <p id="costMessage" role="alert"></p>
   <section>
@@ -72,6 +81,10 @@
     </div>
     <aside id="comparison">
       <div class="chartHead"><b id="compareTitle"></b><span id="slots"></span></div>
+      <div class="choices">
+        <select id="pickModel" disabled></select>
+        <select id="pickSecond" disabled></select>
+      </div>
       <div id="details" aria-live="polite"></div>
     </aside>
   </section>
@@ -97,5 +110,5 @@
   <p id="cities"></p>
   <p id="credits"></p>
 </dialog>
-<script type="module" src="app.js?v=pricing"></script>
+<script type="module" src="app.js?v=levels"></script>
 </html>

@@ -1,6 +1,6 @@
-import { areas, createGlobe } from './globe.js?v=pricing';
-import { countryName, setLanguage, t } from './i18n.js?v=pricing';
-import { setupCosts } from './costs.js';
+import { areas, createGlobe } from './globe.js?v=levels';
+import { countryName, setLanguage, t } from './i18n.js?v=levels';
+import { setupCosts } from './costs.js?v=levels';
 
 const $ = id => document.getElementById(id);
 const dialog = document.querySelector('dialog');
@@ -40,7 +40,7 @@ language.onchange = () => {
   translate();
 };
 translate();
-setupCosts();
+const setCostCatalog = setupCosts();
 
 async function load(file) {
   const result = file === 'models'
@@ -55,6 +55,7 @@ async function start() {
     ['models', 'regions', 'world'].map(load)
   );
   $('source').href = source;
+  setCostCatalog(catalog);
   for (const key of Object.keys(catalog)) $('mode').add(new Option(key, key));
   const legend = document.querySelector('.legend');
   for (const [name, {tone}] of Object.entries({...areas, unmatched: {tone:'#7389a0'}})) {
