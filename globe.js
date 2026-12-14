@@ -3,6 +3,12 @@ import * as T from './vendor/build/three.module.min.js';
 const rad = Math.PI / 180;
 const clamp = T.MathUtils.clamp;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+export const areas = {
+  'Américas': {center:[18,-85], fill:'#175f68', tone:'#64ddca'},
+  'Europa': {center:[50,10], fill:'#2c5286', tone:'#83bcff'},
+  'Ásia-Pacífico': {center:[7,123], fill:'#564b81', tone:'#c1a6f9'},
+  'África e Oriente Médio': {center:[1,40], fill:'#765536', tone:'#efbd82'}
+};
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -17,19 +23,19 @@ function sprite(ctx) {
   return new T.Sprite(new T.SpriteMaterial({map, depthTest: false, transparent: true}));
 }
 
-function beacon(active) {
+function beacon(tone) {
   const ctx = surface(96, 96);
   const glow = ctx.createRadialGradient(48,48,0,48,48,48);
-  glow.addColorStop(0, '#45ffde');
-  glow.addColorStop(1, '#13efdb00');
-  ctx.fillStyle = active ? glow : 'transparent';
+  glow.addColorStop(0, tone || 'transparent');
+  glow.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow;
   ctx.fillRect(0,0,96,96);
-  ctx.strokeStyle = active ? '#67ffea' : '#7389a0';
+  ctx.strokeStyle = tone || '#7389a0';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.arc(48,48,22,0,2*Math.PI);
   ctx.stroke();
-  ctx.fillStyle = active ? '#e6ffff' : '#75899e';
+  ctx.fillStyle = tone ? '#fff' : '#75899e';
   ctx.beginPath();
   ctx.arc(48,48,10,0,2*Math.PI);
   ctx.fill();
@@ -111,6 +117,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   dot.arc(4,4,1.7,0,Math.PI*2);
   dot.fill();
   const pattern = ctx.createPattern(dot.canvas, 'repeat');
+  const palette = new Map(regions.map(r => [r.code, areas[r.area]]));
   let lastPaint;
   function paint(countries, selection) {
     const key = [...countries].join(',') + ':' + selection;
@@ -119,11 +126,12 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
     ctx.fillStyle = '#091c32';
     ctx.fillRect(0,0,4096,2048);
     for (const {code,path} of paths) {
-      ctx.fillStyle = countries.has(code) ? '#126375' : '#213e57';
+      const color = countries.has(code) && palette.get(code);
+      ctx.fillStyle = color ? color.fill : '#213e57';
       ctx.fill(path,'evenodd');
       ctx.fillStyle = pattern;
       ctx.fill(path,'evenodd');
-      ctx.strokeStyle = code === selection ? '#fff' : countries.has(code) ? '#5cd9d1' : '#547795';
+      ctx.strokeStyle = code === selection ? '#fff' : color ? color.tone : '#547795';
       ctx.lineWidth = code === selection ? 3 : 1.3;
       ctx.stroke(path);
     }
@@ -139,7 +147,8 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
     texture.needsUpdate = true;
   }
 
-  const off = beacon(false), on = beacon(true);
+  const off = beacon();
+  const lights = new Map(Object.entries(areas).map(([name,area]) => [name,beacon(area.tone).material]));
   const markers = regions.map(region => {
     const {lat,lon,name} = region;
     const point = new T.Vector3().setFromSphericalCoords(1, (90-lat)*rad, lon*rad);
@@ -167,7 +176,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
       const {x,y,z} = pin.position;
       const active = region.models.size > 0;
       pin.visible = z > .02;
-      pin.material = active ? on.material : off.material;
+      pin.material = active ? lights.get(region.area) : off.material;
       pin.renderOrder = active ? 2 : 1;
       pin.scale.setScalar((active ? 31 : 15)/scale);
       label.visible = false;
@@ -188,13 +197,41 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   }
   new ResizeObserver(() => {
     width = container.clientWidth;
-    height = container.clientHeight;
-    radius = Math.min(width*.46,height*.425);
+    height = container.clientHeight - container.querySelector('.legend').offsetHeight;
+    radius = Math.min(width*.46,height*.445);
     renderer.setSize(width,height);
     draw();
   }).observe(container);
 
+  const spin = container.querySelector('#spin');
+  let rotating, previous;
+  function rotate(now) {
+    if (width && now-previous >= 1000/30) {
+      lon += Math.min(now-previous,100)*.002;
+      previous = now;
+      draw();
+    }
+    animation = requestAnimationFrame(rotate);
+  }
+  function setRotation(enabled) {
+    if (rotating === enabled) return;
+    rotating = enabled;
+    cancelAnimationFrame(animation);
+    spin.setAttribute('aria-pressed',enabled);
+    spin.title = enabled ? 'Pausar rotação' : 'Retomar rotação';
+    spin.textContent = enabled ? 'Ⅱ' : '▶';
+    if (enabled) {
+      previous = performance.now();
+      animation = requestAnimationFrame(rotate);
+    }
+  }
+  function pause() { setRotation(false); }
+  spin.onclick = () => setRotation(!rotating);
+  reduced.addEventListener('change',pause);
+  setRotation(!reduced.matches);
+
   function focus(a,b,k) {
+    pause();
     cancelAnimationFrame(animation);
     tip.hidden = true;
     const from = [lat,lon,zoom];
@@ -211,6 +248,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
     frame(start);
   }
   function changeZoom(factor) {
+    pause();
     cancelAnimationFrame(animation);
     zoom = clamp(zoom*factor,.7,5);
     draw();
@@ -245,6 +283,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   let drag;
   canvas.onpointerdown = e => {
     if (!e.isPrimary) return;
+    pause();
     cancelAnimationFrame(animation);
     if (e.isTrusted) canvas.setPointerCapture(e.pointerId);
     tip.hidden = true;
@@ -252,7 +291,11 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
   };
   canvas.onpointermove = e => {
     if (!e.isPrimary) return;
-    if (!drag) return hit(e,false);
+    if (!drag) {
+      hit(e,false);
+      if (!tip.hidden) pause();
+      return;
+    }
     const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
     if (Math.hypot(dx,dy)>4) drag.moved = true;
     if (!drag.moved) return;
@@ -271,7 +314,7 @@ export function createGlobe(container, world, regions, onRegion, onCountry) {
     e.preventDefault();
     changeZoom(Math.exp(-e.deltaY*.001));
   };
-  return {focus, zoom:changeZoom, update(countries,selection) {
+  return {focus, pause, zoom:changeZoom, update(countries,selection) {
     paint(countries,selection);
     if (width) draw();
   }};

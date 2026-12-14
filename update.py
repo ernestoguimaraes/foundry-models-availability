@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup
 URL = ("https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/"
        "models-sold-directly-by-azure-region-availability?tabs=az-americas&pivots=standard")
 root = Path(__file__).parent
+target = root / "models.json"
 with urlopen(URL, timeout=60) as response:
     page = BeautifulSoup(response.read(), "html.parser", from_encoding="utf-8")
 regions = json.loads((root / "regions.json").read_text(encoding="utf8"))
@@ -27,7 +28,10 @@ for table in page.select("main table"):
             if cell == "✅":
                 versions = catalog.setdefault(mode, {}).setdefault(name, {})
                 versions.setdefault(version, set()).add(region)
-if not catalog:
-    raise ValueError("No availability tables found")
+previous = json.loads(target.read_text(encoding="utf8"))
+if not catalog or not previous["catalog"].keys() <= catalog.keys():
+    raise ValueError("Missing deployment tables; keeping the last published catalog")
 data = dict(source=URL, date=page.select_one('meta[name="ms.date"]')["content"][:10], catalog=catalog)
-(root / "models.json").write_text(json.dumps(data, default=sorted, ensure_ascii=False), encoding="utf8")
+if data["date"] < previous["date"]:
+    raise ValueError("Documentation is older than the published catalog")
+target.write_text(json.dumps(data, default=sorted, ensure_ascii=False), encoding="utf8")
