@@ -1,6 +1,6 @@
 {
   "source": "https://prices.azure.com/api/retail/prices?%24filter=serviceName+eq+%27Foundry+Models%27+and+armRegionName+eq+%27eastus2%27+and+priceType+eq+%27Consumption%27",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "currency": "USD",
   "perTokens": 1000000,
   "region": "eastus2",
