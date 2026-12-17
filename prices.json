@@ -1,6 +1,6 @@
 {
   "source": "https://prices.azure.com/api/retail/prices?%24filter=serviceName+eq+%27Foundry+Models%27+and+armRegionName+eq+%27eastus2%27+and+priceType+eq+%27Consumption%27",
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "currency": "USD",
   "perTokens": 1000000,
   "region": "eastus2",
@@ -803,6 +803,23 @@
         "meter": "MM3.5 Outp glbl Tokens",
         "since": "2026-06-01",
         "id": "f193bfd0-2300-5bf5-95d8-9903aaf32262"
+      }
+    },
+    "o3-mini": {
+      "product": "Azure OpenAI",
+      "version": "2025-01-31",
+      "short": false,
+      "output": {
+        "usd": 4.4,
+        "meter": "o3 mini 0131 output glbl Tokens",
+        "since": "2025-02-01",
+        "id": "0b5ebeba-18f1-5b6b-bf29-a9fada7e4593"
+      },
+      "input": {
+        "usd": 1.1,
+        "meter": "o3 mini 0131 input glbl Tokens",
+        "since": "2025-02-01",
+        "id": "2443c0f2-a18d-5be7-9da5-be3202bf7d72"
       }
     }
   }
